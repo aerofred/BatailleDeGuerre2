@@ -1,0 +1,2086 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/map_root.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/rough_plaster_03_diff_1k.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/rough_plaster_03_nor_gl_1k.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/rough_plaster_03_arm_1k.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_wall_02_diff_1k.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_wall_02_nor_gl_1k.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_wall_02_arm_1k.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_006_diff_1k.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_006_nor_gl_1k.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_006_arm_1k.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/textures/roof_tiles_diff_1k.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/textures/roof_tiles_nor_gl_1k.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/textures/roof_tiles_arm_1k.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_planks_dirt_diff_1k.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_planks_dirt_nor_gl_1k.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_planks_dirt_arm_1k.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/textures/cobblestone_floor_08_diff_1k.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/textures/cobblestone_floor_08_nor_gl_1k.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/textures/cobblestone_floor_08_arm_1k.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust_diff_1k.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust_nor_gl_1k.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust_arm_1k.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/textures/blue_metal_plate_diff_1k.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/textures/blue_metal_plate_nor_gl_1k.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/textures/blue_metal_plate_arm_1k.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_diff_1k.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_nor_gl_1k.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_arm_1k.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/textures/container_side_diff_1k.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/textures/container_side_nor_gl_1k.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/textures/container_side_arm_1k.png" id="31"]
+[ext_resource type="Texture2D" path="res://assets/textures/bark_brown_02_diff_1k.png" id="32"]
+[ext_resource type="Texture2D" path="res://assets/textures/bark_brown_02_nor_gl_1k.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/textures/bark_brown_02_arm_1k.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_06_diff_1k.png" id="35"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_06_nor_gl_1k.png" id="36"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_06_arm_1k.png" id="37"]
+[ext_resource type="Texture2D" path="res://assets/textures/snow_02_diff_1k.png" id="38"]
+[ext_resource type="Texture2D" path="res://assets/textures/snow_02_nor_gl_1k.png" id="39"]
+[ext_resource type="Texture2D" path="res://assets/textures/snow_02_arm_1k.png" id="40"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass_diff_1k.png" id="41"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass_nor_gl_1k.png" id="42"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass_arm_1k.png" id="43"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg" id="44"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg" id="45"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_worn_001/concrete_floor_worn_001_arm_2k.jpg" id="46"]
+[ext_resource type="Texture2D" path="res://assets/textures/asphalt_06/asphalt_06_diff_2k.jpg" id="47"]
+[ext_resource type="Texture2D" path="res://assets/textures/asphalt_06/asphalt_06_nor_gl_2k.jpg" id="48"]
+[ext_resource type="Texture2D" path="res://assets/textures/asphalt_06/asphalt_06_arm_2k.jpg" id="49"]
+[ext_resource type="Texture2D" path="res://assets/textures/gravel_floor_02/gravel_floor_02_diff_2k.jpg" id="50"]
+[ext_resource type="Texture2D" path="res://assets/textures/gravel_floor_02/gravel_floor_02_nor_gl_2k.jpg" id="51"]
+[ext_resource type="Texture2D" path="res://assets/textures/gravel_floor_02/gravel_floor_02_arm_2k.jpg" id="52"]
+[ext_resource type="Texture2D" path="res://assets/fx/windows.png" id="53"]
+[ext_resource type="PackedScene" path="res://assets/models/port/port_wall.glb" id="54"]
+[ext_resource type="PackedScene" path="res://assets/models/bod/crate.glb" id="55"]
+[ext_resource type="Texture2D" path="res://assets/textures/sparse_grass/sparse_grass_diff_2k.jpg" id="56"]
+[ext_resource type="Texture2D" path="res://assets/textures/sparse_grass/sparse_grass_nor_gl_2k.jpg" id="57"]
+[ext_resource type="Texture2D" path="res://scenes/maps/proving_ground0.png" id="58"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_texture = ExtResource("2")
+albedo_color = Color(1.55, 1.5, 1.42, 1)
+normal_enabled = true
+normal_texture = ExtResource("3")
+ao_enabled = true
+ao_texture = ExtResource("4")
+ao_texture_channel = 0
+roughness_texture = ExtResource("4")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("4")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+albedo_texture = ExtResource("5")
+normal_enabled = true
+normal_texture = ExtResource("6")
+ao_enabled = true
+ao_texture = ExtResource("7")
+ao_texture_channel = 0
+roughness_texture = ExtResource("7")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("7")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_texture = ExtResource("8")
+normal_enabled = true
+normal_texture = ExtResource("9")
+ao_enabled = true
+ao_texture = ExtResource("10")
+ao_texture_channel = 0
+roughness_texture = ExtResource("10")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("10")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+albedo_texture = ExtResource("11")
+normal_enabled = true
+normal_texture = ExtResource("12")
+ao_enabled = true
+ao_texture = ExtResource("13")
+ao_texture_channel = 0
+roughness_texture = ExtResource("13")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("13")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+albedo_texture = ExtResource("14")
+normal_enabled = true
+normal_texture = ExtResource("15")
+ao_enabled = true
+ao_texture = ExtResource("16")
+ao_texture_channel = 0
+roughness_texture = ExtResource("16")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("16")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_texture = ExtResource("17")
+normal_enabled = true
+normal_texture = ExtResource("18")
+ao_enabled = true
+ao_texture = ExtResource("19")
+ao_texture_channel = 0
+roughness_texture = ExtResource("19")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("19")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.28, 0.28, 0.28)
+albedo_texture = ExtResource("20")
+normal_enabled = true
+normal_texture = ExtResource("21")
+ao_enabled = true
+ao_texture = ExtResource("22")
+ao_texture_channel = 0
+roughness_texture = ExtResource("22")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("22")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_texture = ExtResource("23")
+normal_enabled = true
+normal_texture = ExtResource("24")
+ao_enabled = true
+ao_texture = ExtResource("25")
+ao_texture_channel = 0
+roughness_texture = ExtResource("25")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("25")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+albedo_texture = ExtResource("26")
+normal_enabled = true
+normal_texture = ExtResource("27")
+ao_enabled = true
+ao_texture = ExtResource("28")
+ao_texture_channel = 0
+roughness_texture = ExtResource("28")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("28")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+albedo_texture = ExtResource("29")
+normal_enabled = true
+normal_texture = ExtResource("30")
+ao_enabled = true
+ao_texture = ExtResource("31")
+ao_texture_channel = 0
+roughness_texture = ExtResource("31")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("31")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+albedo_texture = ExtResource("32")
+normal_enabled = true
+normal_texture = ExtResource("33")
+ao_enabled = true
+ao_texture = ExtResource("34")
+ao_texture_channel = 0
+roughness_texture = ExtResource("34")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("34")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+albedo_texture = ExtResource("35")
+normal_enabled = true
+normal_texture = ExtResource("36")
+ao_enabled = true
+ao_texture = ExtResource("37")
+ao_texture_channel = 0
+roughness_texture = ExtResource("37")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("37")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+albedo_texture = ExtResource("38")
+albedo_color = Color(1.5, 1.52, 1.56, 1)
+normal_enabled = true
+normal_texture = ExtResource("39")
+ao_enabled = true
+ao_texture = ExtResource("40")
+ao_texture_channel = 0
+roughness_texture = ExtResource("40")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("40")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+albedo_texture = ExtResource("41")
+albedo_color = Color(0.5, 0.75, 0.4, 1)
+normal_enabled = true
+normal_texture = ExtResource("42")
+ao_enabled = true
+ao_texture = ExtResource("43")
+ao_texture_channel = 0
+roughness_texture = ExtResource("43")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("43")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+albedo_texture = ExtResource("44")
+normal_enabled = true
+normal_texture = ExtResource("45")
+ao_enabled = true
+ao_texture = ExtResource("46")
+ao_texture_channel = 0
+roughness_texture = ExtResource("46")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("46")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+albedo_texture = ExtResource("47")
+normal_enabled = true
+normal_texture = ExtResource("48")
+ao_enabled = true
+ao_texture = ExtResource("49")
+ao_texture_channel = 0
+roughness_texture = ExtResource("49")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("49")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+albedo_texture = ExtResource("50")
+normal_enabled = true
+normal_texture = ExtResource("51")
+ao_enabled = true
+ao_texture = ExtResource("52")
+ao_texture_channel = 0
+roughness_texture = ExtResource("52")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("52")
+metallic_texture_channel = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_18"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_color = Color(0.3, 0.31, 0.33, 1)
+roughness = 0.45
+metallic = 0.8
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_19"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.6
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_20"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_color = Color(0.1, 0.16, 0.2, 1)
+roughness = 0.08
+metallic = 0.6
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.8
+vertex_color_use_as_albedo = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_color = Color(0.12, 0.25, 0.27, 1)
+roughness = 0.06
+metallic = 0.3
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.1, 0.22, 0.24, 0.86)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_23"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_color = Color(0.03, 0.035, 0.045, 1)
+roughness = 0.9
+emission_enabled = true
+emission_texture = ExtResource("53")
+emission_energy_multiplier = 1.6
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.018, 0.018, 0.018)
+disable_fog = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24"]
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+albedo_color = Color(1, 0.9, 0.7, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.6, 1)
+emission_energy_multiplier = 6.0
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_25"]
+sky_top_color = Color(0.2, 0.38, 0.68, 1)
+sky_horizon_color = Color(0.62, 0.7, 0.8, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.34, 0.33, 0.29, 1)
+ground_horizon_color = Color(0.62, 0.7, 0.8, 1)
+sun_angle_max = 24.0
+
+[sub_resource type="Sky" id="Sky_26"]
+sky_material = SubResource("ProceduralSkyMaterial_25")
+
+[sub_resource type="Environment" id="Environment_27"]
+background_mode = 2
+sky = SubResource("Sky_26")
+ambient_light_source = 3
+ambient_light_sky_contribution = 1.0
+ambient_light_energy = 1.7
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_white = 6.0
+tonemap_exposure = 1.12
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.04
+fog_enabled = true
+fog_light_color = Color(0.62, 0.7, 0.8, 1)
+fog_density = 0.0012
+fog_aerial_perspective = 0.6
+fog_sky_affect = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_28"]
+size = Vector3(244, 3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_29"]
+size = Vector3(2, 3, 160)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_30"]
+size = Vector3(14, 7, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_31"]
+size = Vector3(12, 9, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_32"]
+size = Vector3(10, 6, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_33"]
+size = Vector3(2, 3, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_34"]
+size = Vector3(4, 12, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_35"]
+size = Vector3(2, 1.2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_36"]
+size = Vector3(3, 1, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_37"]
+size = Vector3(2, 1.5, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_38"]
+size = Vector3(4, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_39"]
+size = Vector3(2, 1.2, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40"]
+size = Vector3(8, 4, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_42"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 24
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_43"]
+radius = 0.5
+height = 1.0
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_44"]
+top_radius = 0.0
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 4
+rings = 1
+
+[sub_resource type="MultiMesh" id="MultiMesh_45"]
+transform_format = 1
+use_colors = true
+instance_count = 14
+mesh = SubResource("BoxMesh_41")
+buffer = PackedFloat32Array(14.12, 0, 0, 0, 0, 0.4, 0, 0.2, 0, 0, 10.12, 25, 1, 1, 1, 1, 14.12, 0, 0, 0, 0, 0.4, 0, 0.2, 0, 0, 10.12, -25, 1, 1, 1, 1, 12.12, 0, 0, -55, 0, 0.4, 0, 0.2, 0, 0, 14.12, 35, 1, 1, 1, 1, 12.12, 0, 0, 55, 0, 0.4, 0, 0.2, 0, 0, 14.12, 35, 1, 1, 1, 1, 10.12, 0, 0, -60, 0, 0.4, 0, 0.2, 0, 0, 16.12, -32, 1, 1, 1, 1, 10.12, 0, 0, 60, 0, 0.4, 0, 0.2, 0, 0, 16.12, -32, 1, 1, 1, 1, 2, 0, 0, -30, 0, 3, 0, 1.5, 0, 0, 16, 0, 1, 1, 1, 1, 2, 0, 0, 30, 0, 3, 0, 1.5, 0, 0, 16, 0, 1, 1, 1, 1, 4, 0, 0, -70, 0, 12, 0, 6, 0, 0, 4, 0, 1, 1, 1, 1, 4, 0, 0, 70, 0, 12, 0, 6, 0, 0, 4, 0, 1, 1, 1, 1, 8.12, 0, 0, -35, 0, 0.4, 0, 0.2, 0, 0, 3.12, -55, 1, 1, 1, 1, 8.12, 0, 0, 35, 0, 0.4, 0, 0.2, 0, 0, 3.12, -55, 1, 1, 1, 1, 8.12, 0, 0, -35, 0, 0.4, 0, 0.2, 0, 0, 3.12, 60, 1, 1, 1, 1, 8.12, 0, 0, 35, 0, 0.4, 0, 0.2, 0, 0, 3.12, 60, 1, 1, 1, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_46"]
+transform_format = 1
+use_colors = true
+instance_count = 12
+mesh = SubResource("BoxMesh_41")
+buffer = PackedFloat32Array(14.3, 0, 0, 0, 0, 0.12, 0, 7.06, 0, 0, 10.3, 25, 1, 1, 1, 1, 14.3, 0, 0, 0, 0, 0.12, 0, 7.06, 0, 0, 10.3, -25, 1, 1, 1, 1, 12.3, 0, 0, -55, 0, 0.12, 0, 9.06, 0, 0, 14.3, 35, 1, 1, 1, 1, 12.3, 0, 0, 55, 0, 0.12, 0, 9.06, 0, 0, 14.3, 35, 1, 1, 1, 1, 10.3, 0, 0, -60, 0, 0.12, 0, 6.06, 0, 0, 16.3, -32, 1, 1, 1, 1, 10.3, 0, 0, 60, 0, 0.12, 0, 6.06, 0, 0, 16.3, -32, 1, 1, 1, 1, 4.3, 0, 0, -70, 0, 0.12, 0, 12.06, 0, 0, 4.3, 0, 1, 1, 1, 1, 4.3, 0, 0, 70, 0, 0.12, 0, 12.06, 0, 0, 4.3, 0, 1, 1, 1, 1, 8.3, 0, 0, -35, 0, 0.12, 0, 4.06, 0, 0, 3.3, -55, 1, 1, 1, 1, 8.3, 0, 0, 35, 0, 0.12, 0, 4.06, 0, 0, 3.3, -55, 1, 1, 1, 1, 8.3, 0, 0, -35, 0, 0.12, 0, 4.06, 0, 0, 3.3, 60, 1, 1, 1, 1, 8.3, 0, 0, 35, 0, 0.12, 0, 4.06, 0, 0, 3.3, 60, 1, 1, 1, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_47"]
+transform_format = 1
+use_colors = true
+instance_count = 87
+mesh = SubResource("BoxMesh_41")
+buffer = PackedFloat32Array(3, 0, 0, -112, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -112, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -112, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -104, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -104, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -104, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -96, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -96, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -96, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -88, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -88, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -88, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -80, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -80, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -80, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -72, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -72, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -72, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -64, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -64, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -64, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -56, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -56, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -56, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -48, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -48, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -48, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -40, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -40, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -40, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -32, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -32, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -32, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -24, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -24, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -24, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -16, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -16, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -16, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, -8, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, -8, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, -8, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 0, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 0, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 0, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 8, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 8, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 8, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 16, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 16, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 16, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 24, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 24, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 24, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 32, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 32, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 32, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 40, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 40, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 40, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 48, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 48, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 48, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 56, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 56, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 56, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 64, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 64, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 64, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 72, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 72, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 72, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 80, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 80, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 80, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 88, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 88, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 88, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 96, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 96, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 96, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 104, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 104, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 104, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1, 3, 0, 0, 112, 0, 0.02, 0, 0.016, 0, 0, 0.13, 0, 0.85, 0.68, 0.1, 1, 6.8, 0, 0, 112, 0, 0.02, 0, 0.016, 0, 0, 0.09, 7.5, 0.92, 0.92, 0.88, 1, 6.8, 0, 0, 112, 0, 0.02, 0, 0.016, 0, 0, 0.09, -7.5, 0.92, 0.92, 0.88, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_48"]
+transform_format = 1
+use_colors = true
+instance_count = 2
+mesh = SubResource("BoxMesh_41")
+buffer = PackedFloat32Array(14, 0, 0, 0, 0, 7, 0, 3.5, 0, 0, 10, 25, 1, 1, 1, 1, 10, 0, 0, -60, 0, 6, 0, 3, 0, 0, 16, -32, 1, 1, 1, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_49"]
+transform_format = 1
+use_colors = true
+instance_count = 10
+mesh = SubResource("BoxMesh_41")
+buffer = PackedFloat32Array(12, 0, 0, -55, 0, 9, 0, 4.5, 0, 0, 14, 35, 0.62, 0.66, 0.7, 1, 10, 0, 0, 60, 0, 6, 0, 3, 0, 0, 16, -32, 0.62, 0.66, 0.7, 1, 8, 0, 0, -35, 0, 4, 0, 2, 0, 0, 3, -55, 0.62, 0.66, 0.7, 1, 8, 0, 0, 35, 0, 4, 0, 2, 0, 0, 3, -55, 0.62, 0.66, 0.7, 1, 4.4, 0, 0, 0, 0, 0.16, 0, 11.1321, 0, 0, 4.4, 100.5, 0.45, 0.5, 0.42, 1, 4.4, 0, 0, -134.4957, 0, 0.16, 0, 9.8272, 0, 0, 4.4, 94.4957, 0.45, 0.5, 0.42, 1, 4.4, 0, 0, -134.4957, 0, 0.16, 0, 11.4728, 0, 0, 4.4, -94.4957, 0.45, 0.5, 0.42, 1, 4.4, 0, 0, 0, 0, 0.16, 0, 10.1679, 0, 0, 4.4, -100.5, 0.45, 0.5, 0.42, 1, 4.4, 0, 0, 134.4957, 0, 0.16, 0, 11.0856, 0, 0, 4.4, 94.4957, 0.45, 0.5, 0.42, 1, 4.4, 0, 0, 134.4957, 0, 0.16, 0, 10.2144, 0, 0, 4.4, -94.4957, 0.45, 0.5, 0.42, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_50"]
+transform_format = 1
+use_colors = true
+instance_count = 4
+mesh = SubResource("BoxMesh_41")
+buffer = PackedFloat32Array(14, 0, 0, 0, 0, 7, 0, 3.5, 0, 0, 10, -25, 0.86, 0.82, 0.74, 1, 12, 0, 0, 55, 0, 9, 0, 4.5, 0, 0, 14, 35, 0.86, 0.82, 0.74, 1, 8, 0, 0, -35, 0, 4, 0, 2, 0, 0, 3, 60, 0.86, 0.82, 0.74, 1, 8, 0, 0, 35, 0, 4, 0, 2, 0, 0, 3, 60, 0.86, 0.82, 0.74, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_51"]
+transform_format = 1
+use_colors = true
+instance_count = 188
+mesh = SubResource("BoxMesh_41")
+buffer = PackedFloat32Array(0.06, 0, 0, -7.09, 0, 7.9, 0, 3.95, 0, 0, 0.06, 25.27, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, -7.09, 0, 7.9, 0, 3.95, 0, 0, 0.06, 24.73, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 0.3, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 0.6, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 0.9, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 1.2, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 1.5, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 1.8, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 2.1, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 2.4, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 2.7, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 3, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 3.3, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 3.6, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 3.9, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 4.2, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 4.5, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 4.8, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 5.1, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 5.4, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 5.7, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 6, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 6.3, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 6.6, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 6.9, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 7.2, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, -7.09, 0, 7.9, 0, 3.95, 0, 0, 0.06, -24.73, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, -7.09, 0, 7.9, 0, 3.95, 0, 0, 0.06, -25.27, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 0.3, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 0.6, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 0.9, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 1.2, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 1.5, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 1.8, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 2.1, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 2.4, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 2.7, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 3, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 3.3, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 3.6, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 3.9, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 4.2, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 4.5, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 4.8, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 5.1, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 5.4, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 5.7, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 6, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 6.3, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 6.6, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 6.9, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -7.09, 0, 0.04, 0, 7.2, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, -67.91, 0, 12.9, 0, 6.45, 0, 0, 0.06, -0.27, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, -67.91, 0, 12.9, 0, 6.45, 0, 0, 0.06, 0.27, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 0.3, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 0.6, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 0.9, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 1.2, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 1.5, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 1.8, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 2.1, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 2.4, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 2.7, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 3, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 3.3, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 3.6, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 3.9, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 4.2, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 4.5, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 4.8, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 5.1, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 5.4, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 5.7, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 6, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 6.3, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 6.6, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 6.9, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 7.2, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 7.5, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 7.8, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 8.1, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 8.4, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 8.7, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 9, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 9.3, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 9.6, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 9.9, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 10.2, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 10.5, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 10.8, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 11.1, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 11.4, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 11.7, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, -67.91, 0, 0.04, 0, 12, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, 7.09, 0, 7.9, 0, 3.95, 0, 0, 0.06, 24.73, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, 7.09, 0, 7.9, 0, 3.95, 0, 0, 0.06, 25.27, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 0.3, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 0.6, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 0.9, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 1.2, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 1.5, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 1.8, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 2.1, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 2.4, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 2.7, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 3, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 3.3, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 3.6, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 3.9, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 4.2, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 4.5, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 4.8, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 5.1, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 5.4, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 5.7, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 6, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 6.3, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 6.6, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 6.9, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 7.2, 0, 0, 0.55, 25, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, 7.09, 0, 7.9, 0, 3.95, 0, 0, 0.06, -25.27, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, 7.09, 0, 7.9, 0, 3.95, 0, 0, 0.06, -24.73, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 0.3, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 0.6, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 0.9, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 1.2, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 1.5, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 1.8, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 2.1, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 2.4, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 2.7, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 3, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 3.3, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 3.6, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 3.9, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 4.2, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 4.5, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 4.8, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 5.1, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 5.4, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 5.7, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 6, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 6.3, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 6.6, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 6.9, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 7.09, 0, 0.04, 0, 7.2, 0, 0, 0.55, -25, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, 67.91, 0, 12.9, 0, 6.45, 0, 0, 0.06, 0.27, 0.45, 0.45, 0.45, 1, 0.06, 0, 0, 67.91, 0, 12.9, 0, 6.45, 0, 0, 0.06, -0.27, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 0.3, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 0.6, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 0.9, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 1.2, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 1.5, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 1.8, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 2.1, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 2.4, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 2.7, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 3, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 3.3, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 3.6, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 3.9, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 4.2, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 4.5, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 4.8, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 5.1, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 5.4, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 5.7, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 6, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 6.3, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 6.6, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 6.9, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 7.2, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 7.5, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 7.8, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 8.1, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 8.4, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 8.7, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 9, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 9.3, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 9.6, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 9.9, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 10.2, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 10.5, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 10.8, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 11.1, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 11.4, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 11.7, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1, 0.05, 0, 0, 67.91, 0, 0.04, 0, 12, 0, 0, 0.55, 0, 0.45, 0.45, 0.45, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_52"]
+transform_format = 1
+use_colors = true
+instance_count = 54
+mesh = SubResource("BoxMesh_41")
+buffer = PackedFloat32Array(0.22, 0, 0, -1.5, 0, 10.6, 0, 5.4821, 0, 0, 0.22, 102, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, -1.5, 0, 10.6, 0, 5.4821, 0, 0, 0.22, 99, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, 1.5, 0, 10.6, 0, 5.4821, 0, 0, 0.22, 102, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, 1.5, 0, 10.6, 0, 5.4821, 0, 0, 0.22, 99, 0.5, 0.42, 0.32, 1, 3.7, 0, 0, 0, 0, 0.2, 0, 8.4821, 0, 0, 3.7, 100.5, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, 0, 0, 1, 0, 9.0821, 0, 0, 0.1, 102.3, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, -1.8, 0, 1, 0, 9.0821, 0, 0, 3.7, 100.5, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, 0, 0, 1, 0, 9.0821, 0, 0, 0.1, 98.7, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, 1.8, 0, 1, 0, 9.0821, 0, 0, 3.7, 100.5, 0.62, 0.52, 0.4, 1, 0.22, 0, 0, -135.9957, 0, 10.6, 0, 4.1772, 0, 0, 0.22, 95.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, -135.9957, 0, 10.6, 0, 4.1772, 0, 0, 0.22, 92.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, -132.9957, 0, 10.6, 0, 4.1772, 0, 0, 0.22, 95.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, -132.9957, 0, 10.6, 0, 4.1772, 0, 0, 0.22, 92.9957, 0.5, 0.42, 0.32, 1, 3.7, 0, 0, -134.4957, 0, 0.2, 0, 7.1772, 0, 0, 3.7, 94.4957, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, -134.4957, 0, 1, 0, 7.7772, 0, 0, 0.1, 96.2957, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, -136.2957, 0, 1, 0, 7.7772, 0, 0, 3.7, 94.4957, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, -134.4957, 0, 1, 0, 7.7772, 0, 0, 0.1, 92.6957, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, -132.6957, 0, 1, 0, 7.7772, 0, 0, 3.7, 94.4957, 0.62, 0.52, 0.4, 1, 0.22, 0, 0, -135.9957, 0, 10.6, 0, 5.8228, 0, 0, 0.22, -92.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, -135.9957, 0, 10.6, 0, 5.8228, 0, 0, 0.22, -95.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, -132.9957, 0, 10.6, 0, 5.8228, 0, 0, 0.22, -92.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, -132.9957, 0, 10.6, 0, 5.8228, 0, 0, 0.22, -95.9957, 0.5, 0.42, 0.32, 1, 3.7, 0, 0, -134.4957, 0, 0.2, 0, 8.8228, 0, 0, 3.7, -94.4957, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, -134.4957, 0, 1, 0, 9.4228, 0, 0, 0.1, -92.6957, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, -136.2957, 0, 1, 0, 9.4228, 0, 0, 3.7, -94.4957, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, -134.4957, 0, 1, 0, 9.4228, 0, 0, 0.1, -96.2957, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, -132.6957, 0, 1, 0, 9.4228, 0, 0, 3.7, -94.4957, 0.62, 0.52, 0.4, 1, 0.22, 0, 0, -1.5, 0, 10.6, 0, 4.5179, 0, 0, 0.22, -99, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, -1.5, 0, 10.6, 0, 4.5179, 0, 0, 0.22, -102, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, 1.5, 0, 10.6, 0, 4.5179, 0, 0, 0.22, -99, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, 1.5, 0, 10.6, 0, 4.5179, 0, 0, 0.22, -102, 0.5, 0.42, 0.32, 1, 3.7, 0, 0, 0, 0, 0.2, 0, 7.5179, 0, 0, 3.7, -100.5, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, 0, 0, 1, 0, 8.1179, 0, 0, 0.1, -98.7, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, -1.8, 0, 1, 0, 8.1179, 0, 0, 3.7, -100.5, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, 0, 0, 1, 0, 8.1179, 0, 0, 0.1, -102.3, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, 1.8, 0, 1, 0, 8.1179, 0, 0, 3.7, -100.5, 0.62, 0.52, 0.4, 1, 0.22, 0, 0, 132.9957, 0, 10.6, 0, 5.4356, 0, 0, 0.22, 95.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, 132.9957, 0, 10.6, 0, 5.4356, 0, 0, 0.22, 92.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, 135.9957, 0, 10.6, 0, 5.4356, 0, 0, 0.22, 95.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, 135.9957, 0, 10.6, 0, 5.4356, 0, 0, 0.22, 92.9957, 0.5, 0.42, 0.32, 1, 3.7, 0, 0, 134.4957, 0, 0.2, 0, 8.4356, 0, 0, 3.7, 94.4957, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, 134.4957, 0, 1, 0, 9.0356, 0, 0, 0.1, 96.2957, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, 132.6957, 0, 1, 0, 9.0356, 0, 0, 3.7, 94.4957, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, 134.4957, 0, 1, 0, 9.0356, 0, 0, 0.1, 92.6957, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, 136.2957, 0, 1, 0, 9.0356, 0, 0, 3.7, 94.4957, 0.62, 0.52, 0.4, 1, 0.22, 0, 0, 132.9957, 0, 10.6, 0, 4.5644, 0, 0, 0.22, -92.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, 132.9957, 0, 10.6, 0, 4.5644, 0, 0, 0.22, -95.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, 135.9957, 0, 10.6, 0, 4.5644, 0, 0, 0.22, -92.9957, 0.5, 0.42, 0.32, 1, 0.22, 0, 0, 135.9957, 0, 10.6, 0, 4.5644, 0, 0, 0.22, -95.9957, 0.5, 0.42, 0.32, 1, 3.7, 0, 0, 134.4957, 0, 0.2, 0, 7.5644, 0, 0, 3.7, -94.4957, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, 134.4957, 0, 1, 0, 8.1644, 0, 0, 0.1, -92.6957, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, 132.6957, 0, 1, 0, 8.1644, 0, 0, 3.7, -94.4957, 0.62, 0.52, 0.4, 1, 3.7, 0, 0, 134.4957, 0, 1, 0, 8.1644, 0, 0, 0.1, -96.2957, 0.62, 0.52, 0.4, 1, 0.1, 0, 0, 136.2957, 0, 1, 0, 8.1644, 0, 0, 3.7, -94.4957, 0.62, 0.52, 0.4, 1)
+
+[node name="Proving" type="Node3D"]
+script = ExtResource("1")
+metadata/map_name = "Terrain d'essai"
+metadata/map_id = 0
+metadata/bounds_min = Vector3(-120, 0, -80)
+metadata/bounds_max = Vector3(120, 120, 80)
+metadata/spawns = [{"pos": Vector3(-105, 0, 62), "yaw": -1.5708, "team": 1}, {"pos": Vector3(105, 0, 62), "yaw": 1.5708, "team": 2}, {"pos": Vector3(-105, 0, 50), "yaw": -1.5708, "team": 1}, {"pos": Vector3(105, 0, 50), "yaw": 1.5708, "team": 2}, {"pos": Vector3(-105, 0, 38), "yaw": -1.5708, "team": 1}, {"pos": Vector3(105, 0, 38), "yaw": 1.5708, "team": 2}, {"pos": Vector3(-105, 0, -38), "yaw": -1.5708, "team": 1}, {"pos": Vector3(105, 0, -38), "yaw": 1.5708, "team": 2}, {"pos": Vector3(-105, 0, -50), "yaw": -1.5708, "team": 1}, {"pos": Vector3(105, 0, -50), "yaw": 1.5708, "team": 2}, {"pos": Vector3(-105, 0, -62), "yaw": -1.5708, "team": 1}, {"pos": Vector3(105, 0, -62), "yaw": 1.5708, "team": 2}, {"pos": Vector3(0, 0, 50), "yaw": 0, "team": 0}, {"pos": Vector3(0, 0, -50), "yaw": -3.1416, "team": 0}, {"pos": Vector3(-40, 0, -40), "yaw": -1.5708, "team": 0}, {"pos": Vector3(40, 0, 45), "yaw": 1.5708, "team": 0}, {"pos": Vector3(-75, 0, 60), "yaw": -1.5708, "team": 0}, {"pos": Vector3(75, 0, -60), "yaw": 1.5708, "team": 0}]
+metadata/vehicle_spawns = [{"type": 0, "pos": Vector3(-95, 0, 45), "yaw": -1.5708, "team": 1}, {"type": 0, "pos": Vector3(95, 0, -45), "yaw": 1.5708, "team": 2}, {"type": 1, "pos": Vector3(-100, 0, -55), "yaw": -1.5708, "team": 1}, {"type": 1, "pos": Vector3(100, 0, 55), "yaw": 1.5708, "team": 2}]
+metadata/flag_bases = [Vector3(0, 0, 0), Vector3(-80, 0, 0), Vector3(80, 0, 0)]
+metadata/checkpoints = [Vector3(45, 0, 0), Vector3(-20, 0, -45), Vector3(-80, 0, 40)]
+metadata/ladders = [{"min": Vector3(-7.8, 0, 24.6), "max": Vector3(-7, 7, 25.4), "normal": Vector3(-1, 0, 0)}, {"min": Vector3(-7.8, 0, -25.4), "max": Vector3(-7, 7, -24.6), "normal": Vector3(-1, 0, 0)}, {"min": Vector3(-68, 0, -0.4), "max": Vector3(-67.2, 12, 0.4), "normal": Vector3(1, 0, 0)}, {"min": Vector3(7, 0, 24.6), "max": Vector3(7.8, 7, 25.4), "normal": Vector3(1, 0, 0)}, {"min": Vector3(7, 0, -25.4), "max": Vector3(7.8, 7, -24.6), "normal": Vector3(1, 0, 0)}, {"min": Vector3(67.2, 0, -0.4), "max": Vector3(68, 12, 0.4), "normal": Vector3(-1, 0, 0)}]
+metadata/ammo_crates = [{"min": Vector3(-21, 0, 9), "max": Vector3(-19, 1.2, 11)}, {"min": Vector3(19, 0, 9), "max": Vector3(21, 1.2, 11)}, {"min": Vector3(-26.5, 0, -16.5), "max": Vector3(-23.5, 1, -13.5)}, {"min": Vector3(23.5, 0, -16.5), "max": Vector3(26.5, 1, -13.5)}, {"min": Vector3(-43, 0, 3), "max": Vector3(-41, 1.5, 7)}, {"min": Vector3(41, 0, 3), "max": Vector3(43, 1.5, 7)}, {"min": Vector3(-82, 0, 19), "max": Vector3(-78, 2, 21)}, {"min": Vector3(78, 0, 19), "max": Vector3(82, 2, 21)}, {"min": Vector3(-82, 0, -21), "max": Vector3(-78, 2, -19)}, {"min": Vector3(78, 0, -21), "max": Vector3(82, 2, -19)}, {"min": Vector3(-91, 0, -3), "max": Vector3(-89, 1.2, 3)}, {"min": Vector3(89, 0, -3), "max": Vector3(91, 1.2, 3)}]
+metadata/night = false
+metadata/winter = false
+metadata/snowfall = 0
+metadata/drizzle = 0
+metadata/view_distance = 320
+metadata/flank_north = -50
+metadata/flank_south = 50
+metadata/water = []
+metadata/lights = []
+metadata/road_nodes = PackedVector3Array()
+metadata/road_links = PackedInt32Array()
+metadata/terrain = {"file": "res://scenes/maps/proving.bin", "cell": 2, "nx": 121, "nz": 81, "outer_cell": 8, "ox": 121, "oz": 111, "margin": 360, "tree_offset": 92928, "tree_count": 1417, "far_count": 0, "layers": [{"albedo": ExtResource("56"), "normal": ExtResource("57"), "scale": 0.22, "tint": Color(0.74, 1, 0.6, 1), "type": 0}, {"albedo": ExtResource("50"), "normal": ExtResource("51"), "scale": 0.25, "tint": Color(1, 1, 1, 1), "type": 1}, {"albedo": ExtResource("47"), "normal": ExtResource("48"), "scale": 0.2, "tint": Color(1, 1, 1, 1), "type": 2}], "control": [ExtResource("58")], "outer": {"albedo": ExtResource("56"), "normal": ExtResource("57"), "scale": 0.22, "tint": Color(0.74, 1, 0.6, 1), "type": 0}, "rock": null, "rock_slope": 0, "wet": 0}
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_27")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.8029, 0.6632, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.35
+shadow_enabled = true
+shadow_blur = 1.2
+directional_shadow_max_distance = 240
+directional_shadow_split_1 = 0.06
+directional_shadow_split_2 = 0.18
+directional_shadow_split_3 = 0.45
+directional_shadow_blend_splits = true
+light_angular_distance = 0.6
+
+[node name="Solids" type="StaticBody3D" parent="." groups=["nav_source"]]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Rails" type="StaticBody3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="S0" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0, 1.5, 81)
+shape = SubResource("BoxShape3D_28")
+
+[node name="S1" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0, 1.5, -81)
+shape = SubResource("BoxShape3D_28")
+
+[node name="S2" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-121, 1.5, 0)
+shape = SubResource("BoxShape3D_29")
+
+[node name="S3" type="CollisionShape3D" parent="Solids"]
+position = Vector3(121, 1.5, 0)
+shape = SubResource("BoxShape3D_29")
+
+[node name="S4" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0, 3.5, 25)
+shape = SubResource("BoxShape3D_30")
+
+[node name="S5" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0, 3.5, -25)
+shape = SubResource("BoxShape3D_30")
+
+[node name="S6" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-55, 4.5, 35)
+shape = SubResource("BoxShape3D_31")
+
+[node name="S7" type="CollisionShape3D" parent="Solids"]
+position = Vector3(55, 4.5, 35)
+shape = SubResource("BoxShape3D_31")
+
+[node name="S8" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-60, 3, -32)
+shape = SubResource("BoxShape3D_32")
+
+[node name="S9" type="CollisionShape3D" parent="Solids"]
+position = Vector3(60, 3, -32)
+shape = SubResource("BoxShape3D_32")
+
+[node name="S10" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-30, 1.5, 0)
+shape = SubResource("BoxShape3D_33")
+
+[node name="S11" type="CollisionShape3D" parent="Solids"]
+position = Vector3(30, 1.5, 0)
+shape = SubResource("BoxShape3D_33")
+
+[node name="S12" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-70, 6, 0)
+shape = SubResource("BoxShape3D_34")
+
+[node name="S13" type="CollisionShape3D" parent="Solids"]
+position = Vector3(70, 6, 0)
+shape = SubResource("BoxShape3D_34")
+
+[node name="S14" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-20, 0.6, 10)
+shape = SubResource("BoxShape3D_35")
+
+[node name="S15" type="CollisionShape3D" parent="Solids"]
+position = Vector3(20, 0.6, 10)
+shape = SubResource("BoxShape3D_35")
+
+[node name="S16" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-25, 0.5, -15)
+shape = SubResource("BoxShape3D_36")
+
+[node name="S17" type="CollisionShape3D" parent="Solids"]
+position = Vector3(25, 0.5, -15)
+shape = SubResource("BoxShape3D_36")
+
+[node name="S18" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-42, 0.75, 5)
+shape = SubResource("BoxShape3D_37")
+
+[node name="S19" type="CollisionShape3D" parent="Solids"]
+position = Vector3(42, 0.75, 5)
+shape = SubResource("BoxShape3D_37")
+
+[node name="S20" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-80, 1, 20)
+shape = SubResource("BoxShape3D_38")
+
+[node name="S21" type="CollisionShape3D" parent="Solids"]
+position = Vector3(80, 1, 20)
+shape = SubResource("BoxShape3D_38")
+
+[node name="S22" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-80, 1, -20)
+shape = SubResource("BoxShape3D_38")
+
+[node name="S23" type="CollisionShape3D" parent="Solids"]
+position = Vector3(80, 1, -20)
+shape = SubResource("BoxShape3D_38")
+
+[node name="S24" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-90, 0.6, 0)
+shape = SubResource("BoxShape3D_39")
+
+[node name="S25" type="CollisionShape3D" parent="Solids"]
+position = Vector3(90, 0.6, 0)
+shape = SubResource("BoxShape3D_39")
+
+[node name="S26" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-35, 2, -55)
+shape = SubResource("BoxShape3D_40")
+
+[node name="S27" type="CollisionShape3D" parent="Solids"]
+position = Vector3(35, 2, -55)
+shape = SubResource("BoxShape3D_40")
+
+[node name="S28" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-35, 2, 60)
+shape = SubResource("BoxShape3D_40")
+
+[node name="S29" type="CollisionShape3D" parent="Solids"]
+position = Vector3(35, 2, 60)
+shape = SubResource("BoxShape3D_40")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Wall1" parent="Props" instance=ExtResource("54")]
+position = Vector3(-119.8966, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall2" parent="Props" instance=ExtResource("54")]
+position = Vector3(-115.6897, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall3" parent="Props" instance=ExtResource("54")]
+position = Vector3(-111.4828, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall4" parent="Props" instance=ExtResource("54")]
+position = Vector3(-107.2759, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall5" parent="Props" instance=ExtResource("54")]
+position = Vector3(-103.069, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall6" parent="Props" instance=ExtResource("54")]
+position = Vector3(-98.8621, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall7" parent="Props" instance=ExtResource("54")]
+position = Vector3(-94.6552, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall8" parent="Props" instance=ExtResource("54")]
+position = Vector3(-90.4483, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall9" parent="Props" instance=ExtResource("54")]
+position = Vector3(-86.2414, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall10" parent="Props" instance=ExtResource("54")]
+position = Vector3(-82.0345, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall11" parent="Props" instance=ExtResource("54")]
+position = Vector3(-77.8276, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall12" parent="Props" instance=ExtResource("54")]
+position = Vector3(-73.6207, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall13" parent="Props" instance=ExtResource("54")]
+position = Vector3(-69.4138, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall14" parent="Props" instance=ExtResource("54")]
+position = Vector3(-65.2069, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall15" parent="Props" instance=ExtResource("54")]
+position = Vector3(-61, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall16" parent="Props" instance=ExtResource("54")]
+position = Vector3(-56.7931, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall17" parent="Props" instance=ExtResource("54")]
+position = Vector3(-52.5862, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall18" parent="Props" instance=ExtResource("54")]
+position = Vector3(-48.3793, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall19" parent="Props" instance=ExtResource("54")]
+position = Vector3(-44.1724, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall20" parent="Props" instance=ExtResource("54")]
+position = Vector3(-39.9655, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall21" parent="Props" instance=ExtResource("54")]
+position = Vector3(-35.7586, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall22" parent="Props" instance=ExtResource("54")]
+position = Vector3(-31.5517, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall23" parent="Props" instance=ExtResource("54")]
+position = Vector3(-27.3448, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall24" parent="Props" instance=ExtResource("54")]
+position = Vector3(-23.1379, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall25" parent="Props" instance=ExtResource("54")]
+position = Vector3(-18.931, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall26" parent="Props" instance=ExtResource("54")]
+position = Vector3(-14.7241, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall27" parent="Props" instance=ExtResource("54")]
+position = Vector3(-10.5172, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall28" parent="Props" instance=ExtResource("54")]
+position = Vector3(-6.3103, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall29" parent="Props" instance=ExtResource("54")]
+position = Vector3(-2.1034, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall30" parent="Props" instance=ExtResource("54")]
+position = Vector3(2.1034, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall31" parent="Props" instance=ExtResource("54")]
+position = Vector3(6.3103, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall32" parent="Props" instance=ExtResource("54")]
+position = Vector3(10.5172, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall33" parent="Props" instance=ExtResource("54")]
+position = Vector3(14.7241, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall34" parent="Props" instance=ExtResource("54")]
+position = Vector3(18.931, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall35" parent="Props" instance=ExtResource("54")]
+position = Vector3(23.1379, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall36" parent="Props" instance=ExtResource("54")]
+position = Vector3(27.3448, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall37" parent="Props" instance=ExtResource("54")]
+position = Vector3(31.5517, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall38" parent="Props" instance=ExtResource("54")]
+position = Vector3(35.7586, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall39" parent="Props" instance=ExtResource("54")]
+position = Vector3(39.9655, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall40" parent="Props" instance=ExtResource("54")]
+position = Vector3(44.1724, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall41" parent="Props" instance=ExtResource("54")]
+position = Vector3(48.3793, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall42" parent="Props" instance=ExtResource("54")]
+position = Vector3(52.5862, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall43" parent="Props" instance=ExtResource("54")]
+position = Vector3(56.7931, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall44" parent="Props" instance=ExtResource("54")]
+position = Vector3(61, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall45" parent="Props" instance=ExtResource("54")]
+position = Vector3(65.2069, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall46" parent="Props" instance=ExtResource("54")]
+position = Vector3(69.4138, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall47" parent="Props" instance=ExtResource("54")]
+position = Vector3(73.6207, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall48" parent="Props" instance=ExtResource("54")]
+position = Vector3(77.8276, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall49" parent="Props" instance=ExtResource("54")]
+position = Vector3(82.0345, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall50" parent="Props" instance=ExtResource("54")]
+position = Vector3(86.2414, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall51" parent="Props" instance=ExtResource("54")]
+position = Vector3(90.4483, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall52" parent="Props" instance=ExtResource("54")]
+position = Vector3(94.6552, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall53" parent="Props" instance=ExtResource("54")]
+position = Vector3(98.8621, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall54" parent="Props" instance=ExtResource("54")]
+position = Vector3(103.069, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall55" parent="Props" instance=ExtResource("54")]
+position = Vector3(107.2759, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall56" parent="Props" instance=ExtResource("54")]
+position = Vector3(111.4828, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall57" parent="Props" instance=ExtResource("54")]
+position = Vector3(115.6897, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall58" parent="Props" instance=ExtResource("54")]
+position = Vector3(119.8966, 0, 81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall59" parent="Props" instance=ExtResource("54")]
+position = Vector3(-119.8966, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall60" parent="Props" instance=ExtResource("54")]
+position = Vector3(-115.6897, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall61" parent="Props" instance=ExtResource("54")]
+position = Vector3(-111.4828, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall62" parent="Props" instance=ExtResource("54")]
+position = Vector3(-107.2759, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall63" parent="Props" instance=ExtResource("54")]
+position = Vector3(-103.069, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall64" parent="Props" instance=ExtResource("54")]
+position = Vector3(-98.8621, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall65" parent="Props" instance=ExtResource("54")]
+position = Vector3(-94.6552, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall66" parent="Props" instance=ExtResource("54")]
+position = Vector3(-90.4483, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall67" parent="Props" instance=ExtResource("54")]
+position = Vector3(-86.2414, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall68" parent="Props" instance=ExtResource("54")]
+position = Vector3(-82.0345, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall69" parent="Props" instance=ExtResource("54")]
+position = Vector3(-77.8276, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall70" parent="Props" instance=ExtResource("54")]
+position = Vector3(-73.6207, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall71" parent="Props" instance=ExtResource("54")]
+position = Vector3(-69.4138, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall72" parent="Props" instance=ExtResource("54")]
+position = Vector3(-65.2069, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall73" parent="Props" instance=ExtResource("54")]
+position = Vector3(-61, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall74" parent="Props" instance=ExtResource("54")]
+position = Vector3(-56.7931, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall75" parent="Props" instance=ExtResource("54")]
+position = Vector3(-52.5862, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall76" parent="Props" instance=ExtResource("54")]
+position = Vector3(-48.3793, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall77" parent="Props" instance=ExtResource("54")]
+position = Vector3(-44.1724, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall78" parent="Props" instance=ExtResource("54")]
+position = Vector3(-39.9655, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall79" parent="Props" instance=ExtResource("54")]
+position = Vector3(-35.7586, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall80" parent="Props" instance=ExtResource("54")]
+position = Vector3(-31.5517, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall81" parent="Props" instance=ExtResource("54")]
+position = Vector3(-27.3448, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall82" parent="Props" instance=ExtResource("54")]
+position = Vector3(-23.1379, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall83" parent="Props" instance=ExtResource("54")]
+position = Vector3(-18.931, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall84" parent="Props" instance=ExtResource("54")]
+position = Vector3(-14.7241, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall85" parent="Props" instance=ExtResource("54")]
+position = Vector3(-10.5172, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall86" parent="Props" instance=ExtResource("54")]
+position = Vector3(-6.3103, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall87" parent="Props" instance=ExtResource("54")]
+position = Vector3(-2.1034, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall88" parent="Props" instance=ExtResource("54")]
+position = Vector3(2.1034, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall89" parent="Props" instance=ExtResource("54")]
+position = Vector3(6.3103, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall90" parent="Props" instance=ExtResource("54")]
+position = Vector3(10.5172, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall91" parent="Props" instance=ExtResource("54")]
+position = Vector3(14.7241, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall92" parent="Props" instance=ExtResource("54")]
+position = Vector3(18.931, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall93" parent="Props" instance=ExtResource("54")]
+position = Vector3(23.1379, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall94" parent="Props" instance=ExtResource("54")]
+position = Vector3(27.3448, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall95" parent="Props" instance=ExtResource("54")]
+position = Vector3(31.5517, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall96" parent="Props" instance=ExtResource("54")]
+position = Vector3(35.7586, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall97" parent="Props" instance=ExtResource("54")]
+position = Vector3(39.9655, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall98" parent="Props" instance=ExtResource("54")]
+position = Vector3(44.1724, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall99" parent="Props" instance=ExtResource("54")]
+position = Vector3(48.3793, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall100" parent="Props" instance=ExtResource("54")]
+position = Vector3(52.5862, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall101" parent="Props" instance=ExtResource("54")]
+position = Vector3(56.7931, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall102" parent="Props" instance=ExtResource("54")]
+position = Vector3(61, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall103" parent="Props" instance=ExtResource("54")]
+position = Vector3(65.2069, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall104" parent="Props" instance=ExtResource("54")]
+position = Vector3(69.4138, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall105" parent="Props" instance=ExtResource("54")]
+position = Vector3(73.6207, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall106" parent="Props" instance=ExtResource("54")]
+position = Vector3(77.8276, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall107" parent="Props" instance=ExtResource("54")]
+position = Vector3(82.0345, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall108" parent="Props" instance=ExtResource("54")]
+position = Vector3(86.2414, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall109" parent="Props" instance=ExtResource("54")]
+position = Vector3(90.4483, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall110" parent="Props" instance=ExtResource("54")]
+position = Vector3(94.6552, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall111" parent="Props" instance=ExtResource("54")]
+position = Vector3(98.8621, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall112" parent="Props" instance=ExtResource("54")]
+position = Vector3(103.069, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall113" parent="Props" instance=ExtResource("54")]
+position = Vector3(107.2759, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall114" parent="Props" instance=ExtResource("54")]
+position = Vector3(111.4828, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall115" parent="Props" instance=ExtResource("54")]
+position = Vector3(115.6897, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall116" parent="Props" instance=ExtResource("54")]
+position = Vector3(119.8966, 0, -81)
+scale = Vector3(1.0162, 1.2, 1)
+
+[node name="Wall117" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 77.8947)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall118" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 73.6842)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall119" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 69.4737)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall120" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 65.2632)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall121" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 61.0526)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall122" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 56.8421)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall123" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 52.6316)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall124" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 48.4211)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall125" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 44.2105)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall126" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 40)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall127" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 35.7895)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall128" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 31.5789)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall129" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 27.3684)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall130" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 23.1579)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall131" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 18.9474)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall132" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 14.7368)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall133" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 10.5263)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall134" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 6.3158)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall135" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, 2.1053)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall136" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -2.1053)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall137" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -6.3158)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall138" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -10.5263)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall139" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -14.7368)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall140" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -18.9474)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall141" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -23.1579)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall142" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -27.3684)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall143" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -31.5789)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall144" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -35.7895)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall145" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -40)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall146" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -44.2105)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall147" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -48.4211)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall148" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -52.6316)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall149" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -56.8421)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall150" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -61.0526)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall151" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -65.2632)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall152" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -69.4737)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall153" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -73.6842)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall154" parent="Props" instance=ExtResource("54")]
+position = Vector3(-121, 0, -77.8947)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall155" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 77.8947)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall156" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 73.6842)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall157" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 69.4737)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall158" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 65.2632)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall159" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 61.0526)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall160" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 56.8421)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall161" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 52.6316)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall162" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 48.4211)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall163" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 44.2105)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall164" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 40)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall165" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 35.7895)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall166" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 31.5789)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall167" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 27.3684)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall168" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 23.1579)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall169" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 18.9474)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall170" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 14.7368)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall171" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 10.5263)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall172" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 6.3158)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall173" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, 2.1053)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall174" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -2.1053)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall175" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -6.3158)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall176" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -10.5263)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall177" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -14.7368)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall178" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -18.9474)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall179" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -23.1579)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall180" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -27.3684)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall181" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -31.5789)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall182" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -35.7895)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall183" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -40)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall184" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -44.2105)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall185" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -48.4211)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall186" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -52.6316)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall187" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -56.8421)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall188" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -61.0526)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall189" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -65.2632)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall190" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -69.4737)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall191" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -73.6842)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Wall192" parent="Props" instance=ExtResource("54")]
+position = Vector3(121, 0, -77.8947)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.017, 1.2, 1)
+
+[node name="Crate1" parent="Props" instance=ExtResource("55")]
+position = Vector3(-20.5, 0, 10.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1, 0.8333)
+
+[node name="Crate2" parent="Props" instance=ExtResource("55")]
+position = Vector3(-20.5, 0, 9.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1, 0.8333)
+
+[node name="Crate3" parent="Props" instance=ExtResource("55")]
+position = Vector3(-19.5, 0, 10.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(0.8333, 1, 0.8333)
+
+[node name="Crate4" parent="Props" instance=ExtResource("55")]
+position = Vector3(-19.5, 0, 9.5)
+scale = Vector3(0.8333, 1, 0.8333)
+
+[node name="Crate5" parent="Props" instance=ExtResource("55")]
+position = Vector3(19.5, 0, 10.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1, 0.8333)
+
+[node name="Crate6" parent="Props" instance=ExtResource("55")]
+position = Vector3(19.5, 0, 9.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(0.8333, 1, 0.8333)
+
+[node name="Crate7" parent="Props" instance=ExtResource("55")]
+position = Vector3(20.5, 0, 10.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(0.8333, 1, 0.8333)
+
+[node name="Crate8" parent="Props" instance=ExtResource("55")]
+position = Vector3(20.5, 0, 9.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1, 0.8333)
+
+[node name="Crate9" parent="Props" instance=ExtResource("55")]
+position = Vector3(-25.75, 0, -14.25)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.25, 0.8333, 1.25)
+
+[node name="Crate10" parent="Props" instance=ExtResource("55")]
+position = Vector3(-25.75, 0, -15.75)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.25, 0.8333, 1.25)
+
+[node name="Crate11" parent="Props" instance=ExtResource("55")]
+position = Vector3(-24.25, 0, -14.25)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.25, 0.8333, 1.25)
+
+[node name="Crate12" parent="Props" instance=ExtResource("55")]
+position = Vector3(-24.25, 0, -15.75)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.25, 0.8333, 1.25)
+
+[node name="Crate13" parent="Props" instance=ExtResource("55")]
+position = Vector3(24.25, 0, -14.25)
+scale = Vector3(1.25, 0.8333, 1.25)
+
+[node name="Crate14" parent="Props" instance=ExtResource("55")]
+position = Vector3(24.25, 0, -15.75)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.25, 0.8333, 1.25)
+
+[node name="Crate15" parent="Props" instance=ExtResource("55")]
+position = Vector3(25.75, 0, -14.25)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.25, 0.8333, 1.25)
+
+[node name="Crate16" parent="Props" instance=ExtResource("55")]
+position = Vector3(25.75, 0, -15.75)
+scale = Vector3(1.25, 0.8333, 1.25)
+
+[node name="Crate17" parent="Props" instance=ExtResource("55")]
+position = Vector3(-42.5, 0, 6.3333)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate18" parent="Props" instance=ExtResource("55")]
+position = Vector3(-42.5, 0, 5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate19" parent="Props" instance=ExtResource("55")]
+position = Vector3(-42.5, 0, 3.6667)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate20" parent="Props" instance=ExtResource("55")]
+position = Vector3(-41.5, 0, 6.3333)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate21" parent="Props" instance=ExtResource("55")]
+position = Vector3(-41.5, 0, 5)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate22" parent="Props" instance=ExtResource("55")]
+position = Vector3(-41.5, 0, 3.6667)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate23" parent="Props" instance=ExtResource("55")]
+position = Vector3(41.5, 0, 6.3333)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate24" parent="Props" instance=ExtResource("55")]
+position = Vector3(41.5, 0, 5)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate25" parent="Props" instance=ExtResource("55")]
+position = Vector3(41.5, 0, 3.6667)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate26" parent="Props" instance=ExtResource("55")]
+position = Vector3(42.5, 0, 6.3333)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate27" parent="Props" instance=ExtResource("55")]
+position = Vector3(42.5, 0, 5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate28" parent="Props" instance=ExtResource("55")]
+position = Vector3(42.5, 0, 3.6667)
+scale = Vector3(0.8333, 1.25, 1.1111)
+
+[node name="Crate29" parent="Props" instance=ExtResource("55")]
+position = Vector3(-81.3333, 0, 20.5)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate30" parent="Props" instance=ExtResource("55")]
+position = Vector3(-81.3333, 0, 19.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate31" parent="Props" instance=ExtResource("55")]
+position = Vector3(-81.3333, 1, 20.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate32" parent="Props" instance=ExtResource("55")]
+position = Vector3(-81.3333, 1, 19.5)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate33" parent="Props" instance=ExtResource("55")]
+position = Vector3(-80, 0, 20.5)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate34" parent="Props" instance=ExtResource("55")]
+position = Vector3(-80, 0, 19.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate35" parent="Props" instance=ExtResource("55")]
+position = Vector3(-80, 1, 20.5)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate36" parent="Props" instance=ExtResource("55")]
+position = Vector3(-80, 1, 19.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate37" parent="Props" instance=ExtResource("55")]
+position = Vector3(-78.6667, 0, 20.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate38" parent="Props" instance=ExtResource("55")]
+position = Vector3(-78.6667, 0, 19.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate39" parent="Props" instance=ExtResource("55")]
+position = Vector3(-78.6667, 1, 20.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate40" parent="Props" instance=ExtResource("55")]
+position = Vector3(-78.6667, 1, 19.5)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate41" parent="Props" instance=ExtResource("55")]
+position = Vector3(78.6667, 0, 20.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate42" parent="Props" instance=ExtResource("55")]
+position = Vector3(78.6667, 0, 19.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate43" parent="Props" instance=ExtResource("55")]
+position = Vector3(78.6667, 1, 20.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate44" parent="Props" instance=ExtResource("55")]
+position = Vector3(78.6667, 1, 19.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate45" parent="Props" instance=ExtResource("55")]
+position = Vector3(80, 0, 20.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate46" parent="Props" instance=ExtResource("55")]
+position = Vector3(80, 0, 19.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate47" parent="Props" instance=ExtResource("55")]
+position = Vector3(80, 1, 20.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate48" parent="Props" instance=ExtResource("55")]
+position = Vector3(80, 1, 19.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate49" parent="Props" instance=ExtResource("55")]
+position = Vector3(81.3333, 0, 20.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate50" parent="Props" instance=ExtResource("55")]
+position = Vector3(81.3333, 0, 19.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate51" parent="Props" instance=ExtResource("55")]
+position = Vector3(81.3333, 1, 20.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate52" parent="Props" instance=ExtResource("55")]
+position = Vector3(81.3333, 1, 19.5)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate53" parent="Props" instance=ExtResource("55")]
+position = Vector3(-81.3333, 0, -19.5)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate54" parent="Props" instance=ExtResource("55")]
+position = Vector3(-81.3333, 0, -20.5)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate55" parent="Props" instance=ExtResource("55")]
+position = Vector3(-81.3333, 1, -19.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate56" parent="Props" instance=ExtResource("55")]
+position = Vector3(-81.3333, 1, -20.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate57" parent="Props" instance=ExtResource("55")]
+position = Vector3(-80, 0, -19.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate58" parent="Props" instance=ExtResource("55")]
+position = Vector3(-80, 0, -20.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate59" parent="Props" instance=ExtResource("55")]
+position = Vector3(-80, 1, -19.5)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate60" parent="Props" instance=ExtResource("55")]
+position = Vector3(-80, 1, -20.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate61" parent="Props" instance=ExtResource("55")]
+position = Vector3(-78.6667, 0, -19.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate62" parent="Props" instance=ExtResource("55")]
+position = Vector3(-78.6667, 0, -20.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate63" parent="Props" instance=ExtResource("55")]
+position = Vector3(-78.6667, 1, -19.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate64" parent="Props" instance=ExtResource("55")]
+position = Vector3(-78.6667, 1, -20.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate65" parent="Props" instance=ExtResource("55")]
+position = Vector3(78.6667, 0, -19.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate66" parent="Props" instance=ExtResource("55")]
+position = Vector3(78.6667, 0, -20.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate67" parent="Props" instance=ExtResource("55")]
+position = Vector3(78.6667, 1, -19.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate68" parent="Props" instance=ExtResource("55")]
+position = Vector3(78.6667, 1, -20.5)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate69" parent="Props" instance=ExtResource("55")]
+position = Vector3(80, 0, -19.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate70" parent="Props" instance=ExtResource("55")]
+position = Vector3(80, 0, -20.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate71" parent="Props" instance=ExtResource("55")]
+position = Vector3(80, 1, -19.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate72" parent="Props" instance=ExtResource("55")]
+position = Vector3(80, 1, -20.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate73" parent="Props" instance=ExtResource("55")]
+position = Vector3(81.3333, 0, -19.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate74" parent="Props" instance=ExtResource("55")]
+position = Vector3(81.3333, 0, -20.5)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate75" parent="Props" instance=ExtResource("55")]
+position = Vector3(81.3333, 1, -19.5)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate76" parent="Props" instance=ExtResource("55")]
+position = Vector3(81.3333, 1, -20.5)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(1.1111, 0.8333, 0.8333)
+
+[node name="Crate77" parent="Props" instance=ExtResource("55")]
+position = Vector3(-90.5, 0, 2.4)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate78" parent="Props" instance=ExtResource("55")]
+position = Vector3(-90.5, 0, 1.2)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate79" parent="Props" instance=ExtResource("55")]
+position = Vector3(-90.5, 0, 0)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate80" parent="Props" instance=ExtResource("55")]
+position = Vector3(-90.5, 0, -1.2)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate81" parent="Props" instance=ExtResource("55")]
+position = Vector3(-90.5, 0, -2.4)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate82" parent="Props" instance=ExtResource("55")]
+position = Vector3(-89.5, 0, 2.4)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate83" parent="Props" instance=ExtResource("55")]
+position = Vector3(-89.5, 0, 1.2)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate84" parent="Props" instance=ExtResource("55")]
+position = Vector3(-89.5, 0, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate85" parent="Props" instance=ExtResource("55")]
+position = Vector3(-89.5, 0, -1.2)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate86" parent="Props" instance=ExtResource("55")]
+position = Vector3(-89.5, 0, -2.4)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate87" parent="Props" instance=ExtResource("55")]
+position = Vector3(89.5, 0, 2.4)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate88" parent="Props" instance=ExtResource("55")]
+position = Vector3(89.5, 0, 1.2)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate89" parent="Props" instance=ExtResource("55")]
+position = Vector3(89.5, 0, 0)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate90" parent="Props" instance=ExtResource("55")]
+position = Vector3(89.5, 0, -1.2)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate91" parent="Props" instance=ExtResource("55")]
+position = Vector3(89.5, 0, -2.4)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate92" parent="Props" instance=ExtResource("55")]
+position = Vector3(90.5, 0, 2.4)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate93" parent="Props" instance=ExtResource("55")]
+position = Vector3(90.5, 0, 1.2)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate94" parent="Props" instance=ExtResource("55")]
+position = Vector3(90.5, 0, 0)
+rotation = Vector3(0, -4.7124, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate95" parent="Props" instance=ExtResource("55")]
+position = Vector3(90.5, 0, -1.2)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Crate96" parent="Props" instance=ExtResource("55")]
+position = Vector3(90.5, 0, -2.4)
+rotation = Vector3(0, -3.1416, 0)
+scale = Vector3(0.8333, 1, 1)
+
+[node name="Roofs" type="Node3D" parent="."]
+
+[node name="Terrain" type="StaticBody3D" parent="." groups=["nav_source"]]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Terrain"]
+
+[node name="Dress" type="Node3D" parent="."]
+
+[node name="Concrete1" type="MultiMeshInstance3D" parent="Dress"]
+multimesh = SubResource("MultiMesh_45")
+material_override = SubResource("StandardMaterial3D_3")
+
+[node name="Floor2" type="MultiMeshInstance3D" parent="Dress"]
+multimesh = SubResource("MultiMesh_46")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Mark3" type="MultiMeshInstance3D" parent="Dress"]
+multimesh = SubResource("MultiMesh_47")
+material_override = SubResource("StandardMaterial3D_21")
+cast_shadow = 0
+
+[node name="Metal_green4" type="MultiMeshInstance3D" parent="Dress"]
+multimesh = SubResource("MultiMesh_48")
+material_override = SubResource("StandardMaterial3D_7")
+
+[node name="Metal_plate5" type="MultiMeshInstance3D" parent="Dress"]
+multimesh = SubResource("MultiMesh_49")
+material_override = SubResource("StandardMaterial3D_9")
+
+[node name="Plaster6" type="MultiMeshInstance3D" parent="Dress"]
+multimesh = SubResource("MultiMesh_50")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Steel7" type="MultiMeshInstance3D" parent="Dress"]
+multimesh = SubResource("MultiMesh_51")
+material_override = SubResource("StandardMaterial3D_18")
+
+[node name="Wood8" type="MultiMeshInstance3D" parent="Dress"]
+multimesh = SubResource("MultiMesh_52")
+material_override = SubResource("StandardMaterial3D_5")
