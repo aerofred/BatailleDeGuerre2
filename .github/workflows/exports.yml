@@ -1,0 +1,168 @@
+# Fabrique les versions Windows et Mac du jeu et le projet Xcode de la version iOS.
+#
+#   - a la main : onglet Actions > « Versions Windows, Mac et iOS » > Run workflow ; les fichiers sont
+#     a telecharger au bas de la page de l'execution (Artifacts), gardes 30 jours ;
+#   - en poussant une etiquette v* (git tag v0.1 && git push origin v0.1) : ils sont en plus attaches
+#     a une publication (Releases) du meme nom.
+#
+# Tout se fait sous Linux avec tools/export.py, le meme outil que sur le PC ou le Mac : Godot y ecrit
+# l'executable Windows, l'application macOS (signee « ad hoc ») et le projet Xcode. La compilation et la
+# signature iOS restent a faire dans Xcode, sur un Mac (voir le README).
+#
+# Variable facultative du depot (Settings > Secrets and variables > Actions > Variables) :
+#   APPLE_TEAM_ID   identifiant d'equipe Apple (dix caracteres) inscrit dans le projet Xcode ; sans
+#                   elle, l'equipe se choisit dans Xcode (Signing & Capabilities).
+name: Versions Windows, Mac et iOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      mac_arch:
+        description: "Mac : processeur vise"
+        type: choice
+        default: universal
+        options: [universal, x86_64, arm64]
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: exports-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.8-stable        # nom de la sortie de Godot (telechargement)
+  GODOT_TEMPLATES: 4.8.stable      # nom du dossier des modeles d'export
+  MAC_ARCH: ${{ inputs.mac_arch || 'universal' }}
+
+jobs:
+  export:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: windows
+            name: Windows
+            templates: templates/windows_release_x86_64.exe templates/windows_release_x86_64_console.exe
+            project: game
+          - target: mac
+            name: Mac
+            templates: templates/macos.zip
+            project: build/mac/game
+          - target: ios
+            name: iOS (projet Xcode)
+            templates: templates/ios.zip
+            project: build/ios/game
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot et modeles d'export (cache)
+        id: godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-${{ matrix.target }}
+
+      - name: Telecharger Godot et les modeles d'export
+        if: steps.godot.outputs.cache-hit != 'true'
+        env:
+          TEMPLATES: ${{ matrix.templates }}
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}"
+          editor="Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          templates="Godot_v${GODOT_VERSION}_export_templates.tpz"
+          mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATES}"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -O "$base/$editor" -O "$base/$templates" -O "$base/SHA512-SUMS.txt"
+          # les sommes publiees avec la sortie : un telechargement abime ou remplace arrete tout
+          grep -E "  ($editor|$templates)\$" SHA512-SUMS.txt > sommes.txt
+          test "$(wc -l < sommes.txt)" -eq 2
+          sha512sum -c sommes.txt
+          unzip -q -j "$editor" -d "$HOME/godot"
+          # seuls les modeles de cette cible (l'archive entiere pese plus d'un gigaoctet)
+          unzip -q -j "$templates" $TEMPLATES templates/version.txt -d "$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATES}"
+          rm -f "$editor" "$templates"
+
+      - name: Import du jeu (cache)
+        uses: actions/cache@v4
+        with:
+          path: ${{ matrix.project }}/.godot
+          key: import-${{ matrix.target }}-${{ env.GODOT_VERSION }}-${{ env.MAC_ARCH }}-${{ hashFiles('game/assets/**', 'game/project.godot', 'tools/export.py') }}
+          restore-keys: |
+            import-${{ matrix.target }}-${{ env.GODOT_VERSION }}-${{ env.MAC_ARCH }}-
+
+      - name: Fabriquer
+        env:
+          TARGET: ${{ matrix.target }}
+          APPLE_TEAM: ${{ vars.APPLE_TEAM_ID || '0000000000' }}
+        run: |
+          set -euo pipefail
+          export GODOT="$HOME/godot/Godot_v${GODOT_VERSION}_linux.x86_64"
+          chmod +x "$GODOT"
+          case "$TARGET" in
+            windows) python3 tools/export.py windows ;;
+            mac)     python3 tools/export.py mac --arch="$MAC_ARCH" ;;
+            ios)     python3 tools/export.py ios --team="$APPLE_TEAM" ;;
+          esac
+
+      - name: Rassembler les fichiers
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          case "$TARGET" in
+            windows) (cd build/windows && zip -q -9 ../../dist/BatailleDeGuerre2-windows.zip *.exe) ;;
+            mac)     cp build/mac/BatailleDeGuerre2-mac.zip dist/ ;;
+            # une archive tar : elle garde les droits et les liens du projet Xcode
+            ios)     tar -czf dist/BatailleDeGuerre2-ios-xcode.tar.gz -C build/ios xcode ;;
+          esac
+          ls -lh dist
+
+      - name: Deposer les fichiers
+        uses: actions/upload-artifact@v4
+        with:
+          name: BatailleDeGuerre2-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0      # deja compresses
+
+      - name: Deposer les journaux
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journaux-${{ matrix.target }}
+          path: build/${{ matrix.target }}/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  publication:
+    name: Publication
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: export
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write               # creer la publication et y attacher les fichiers
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: BatailleDeGuerre2-*
+          path: dist
+          merge-multiple: true
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          ls -lh dist
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Bataille de Guerre 2 $TAG" --generate-notes

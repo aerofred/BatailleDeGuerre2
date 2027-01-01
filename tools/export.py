@@ -40,7 +40,8 @@ GAME = ROOT / "game"
 BUILD = ROOT / "build"
 NAME = "BatailleDeGuerre2"
 PRESET = {"windows": "Windows", "mac": "macOS", "ios": "iOS"}
-TEMPLATES = {"windows": ["windows_release_x86_64.exe"], "mac": ["macos.zip"], "ios": ["ios.zip"]}
+# le lanceur a console (BatailleDeGuerre2.console.exe) a son propre modele
+TEMPLATES = {"windows": ["windows_release_x86_64.exe", "windows_release_x86_64_console.exe"], "mac": ["macos.zip"], "ios": ["ios.zip"]}
 # lignes de project.godot ajoutees ou remplacees dans la copie, par section
 PROJECT = {
     "mac": {
@@ -106,9 +107,13 @@ def mirror(variant: Path):
 
 
 def patch_project(variant: Path, target: str, arch: str, team: str):
+    changes = {section: dict(lines) for section, lines in PROJECT.get(target, {}).items()}
+    if target == "mac" and arch != "x86_64":
+        # un Mac a puce Apple (ou une application universelle) veut aussi les textures en ASTC
+        changes.setdefault("rendering", {})["textures/vram_compression/import_etc2_astc"] = "true"
     path = variant / "project.godot"
     text = path.read_text(encoding="utf-8")
-    for section, lines in PROJECT.get(target, {}).items():
+    for section, lines in changes.items():
         head = "[%s]" % section
         if head not in text:
             text = text.rstrip("\n") + "\n\n" + head + "\n"
@@ -124,18 +129,20 @@ def patch_project(variant: Path, target: str, arch: str, team: str):
     presets = variant / "export_presets.cfg"
     text = presets.read_text(encoding="utf-8")
     if target == "mac":
-        # un Mac a puce Apple (ou une application universelle) veut aussi les textures en ASTC
-        text = text.replace('binary_format/architecture="x86_64"\napplication/bundle_identifier', 'binary_format/architecture="%s"\napplication/bundle_identifier' % arch)
+        text = replace_once(text, 'binary_format/architecture="x86_64"\napplication/bundle_identifier', 'binary_format/architecture="%s"\napplication/bundle_identifier' % arch)
         if arch != "x86_64":
-            text = text.replace("display/high_res=false\ncodesign/codesign=1\nnotarization/notarization=0\ntexture_format/s3tc_bptc=true\ntexture_format/etc2_astc=false",
-                                "display/high_res=false\ncodesign/codesign=1\nnotarization/notarization=0\ntexture_format/s3tc_bptc=true\ntexture_format/etc2_astc=true")
-            project = path.read_text(encoding="utf-8")
-            if "textures/vram_compression/import_etc2_astc" not in project:
-                project = project.replace("[rendering]\n", "[rendering]\n\ntextures/vram_compression/import_etc2_astc=true", 1)
-                path.write_text(project, encoding="utf-8", newline="\n")
+            text = replace_once(text, "notarization/notarization=0\ntexture_format/s3tc_bptc=true\ntexture_format/etc2_astc=false",
+                                "notarization/notarization=0\ntexture_format/s3tc_bptc=true\ntexture_format/etc2_astc=true")
     if target == "ios":
-        text = text.replace('application/app_store_team_id="0000000000"', 'application/app_store_team_id="%s"' % team)
+        text = replace_once(text, 'application/app_store_team_id="0000000000"', 'application/app_store_team_id="%s"' % team)
     presets.write_text(text, encoding="utf-8", newline="\n")
+
+
+def replace_once(text: str, old: str, new: str) -> str:
+    """Une preselection retouchee a la main ne doit pas faire echouer le remplacement en silence."""
+    if text.count(old) != 1:
+        sys.exit("export_presets.cfg : ligne attendue introuvable (%s)" % old.splitlines()[0])
+    return text.replace(old, new)
 
 
 def check(godot: Path, target: str) -> bool:
@@ -157,7 +164,7 @@ def check(godot: Path, target: str) -> bool:
     plans = sorted(p.name for p in (GAME / "scenes/maps").glob("*.bin"))
     print("plans des cartes : %d (%s)" % (len(plans), ", ".join(plans)))
     if target == "mac" and sys.platform != "darwin":
-        print("note             : fabriquee hors du Mac, l'application n'est signee que "ad hoc" ; au premier lancement, clic droit puis Ouvrir.")
+        print("note             : fabriquee hors du Mac, l'application n'est signee qu'ad hoc ; au premier lancement, macOS demande de l'autoriser (Reglages Systeme, Confidentialite et securite, Ouvrir quand meme).")
     if target == "ios":
         print("note             : le resultat est un projet Xcode ; il se compile et se signe dans Xcode, sur le Mac.")
     return ok
@@ -215,6 +222,10 @@ def main():
     for line in [l for l in lines if "ERROR" in l or "WARNING" in l][:20]:
         print("  ", line)
     print("export : code %d, %d min en tout -> %s (journal : %s)" % (done.returncode, (time.time() - started) / 60, out.parent, log), flush=True)
+    # Godot peut rendre 0 sans avoir rien ecrit : le resultat doit etre la
+    made = (out.parent / (NAME + ".xcodeproj")) if args.target == "ios" else out
+    if done.returncode == 0 and not made.exists():
+        sys.exit("export : %s n'a pas ete ecrit (voir le journal)" % made)
     sys.exit(done.returncode)
 
 

@@ -104,5 +104,28 @@ depuis l'éditeur Godot (Projet > Exporter) ou avec l'outil, sur le PC comme sur
   (`--team=` donne l'identifiant d'équipe Apple, sinon on le choisit dans Signing & Capabilities).
 - Au premier lancement, la qualité d'image part en Moyenne sur le Mac et en Basse sur un téléphone.
 
-Aucune de ces versions n'a encore été fabriquée : seul `--check` a été lancé (sur le PC, les modèles Mac et
-iOS sont présents, celui de Windows manque).
+### Sur GitHub
+
+`.github/workflows/exports.yml` fabrique les trois versions sur les machines de GitHub (Linux), avec le même
+`tools/export.py` :
+
+- **À la main** : onglet Actions, « Versions Windows, Mac et iOS », Run workflow (on y choisit le processeur
+  visé pour le Mac : universel par défaut). Les fichiers sont au bas de la page de l'exécution (Artifacts),
+  gardés 30 jours : `BatailleDeGuerre2-windows.zip` (l'exécutable et son lanceur à console),
+  `BatailleDeGuerre2-mac.zip` (l'application), `BatailleDeGuerre2-ios-xcode.tar.gz` (le projet Xcode). GitHub
+  enveloppe chaque dépôt dans un zip de plus.
+- **Par une étiquette** : `git tag v0.1 && git push origin v0.1` fabrique les mêmes fichiers et les attache à
+  une publication (Releases) du même nom.
+- **Mac** : l'application n'est signée qu'« ad hoc » ; téléchargée, macOS la met en quarantaine. Au premier
+  lancement : Réglages Système, Confidentialité et sécurité, Ouvrir quand même (ou
+  `xattr -dr com.apple.quarantine "Bataille de Guerre 2.app"`).
+- **iOS** : GitHub ne fait qu'écrire le projet Xcode. Sur le Mac : `tar -xzf BatailleDeGuerre2-ios-xcode.tar.gz`,
+  ouvrir `xcode/BatailleDeGuerre2.xcodeproj`, choisir son équipe dans Signing & Capabilities, brancher
+  l'appareil, Run. La variable de dépôt `APPLE_TEAM_ID` (Settings, Secrets and variables, Actions, Variables)
+  inscrit l'équipe d'avance.
+- Godot et ses modèles d'export sont téléchargés depuis les sorties officielles (sommes SHA-512 vérifiées)
+  puis gardés en cache, ainsi que l'import du jeu : la première exécution est longue, les suivantes non.
+
+Aucune de ces versions n'a encore été fabriquée, ni ici ni sur GitHub : seul `--check` a été lancé (sur le
+PC, les modèles Mac et iOS sont présents, ceux de Windows manquent). Un clone neuf du dépôt s'importe sans
+erreur et passe `--selftest`.
