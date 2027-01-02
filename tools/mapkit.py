@@ -82,6 +82,27 @@ class Scene:
         suffix = kw.pop("suffix", "_1k.png")
         return self.material(key, f"{base}_diff{suffix}", f"{base}_nor_gl{suffix}", f"{base}_arm{suffix}", scale, **kw)
 
+    def surface(self, key, base, size, suffix="_2k.jpg", **params):
+        """Matiere d'un volume du decor (shaders/surface.gdshader) : le jeu Poly Haven `base`, dont la photographie
+        couvre `size` metres ; `params` : les reglages du shader (teinte, salissure, coulures, neige...)."""
+        props = [f"shader = {self.res('Shader', 'res://shaders/surface.gdshader')}",
+                 f"shader_parameter/albedo_tex = {self.res('Texture2D', f'{base}_diff{suffix}')}",
+                 f"shader_parameter/normal_tex = {self.res('Texture2D', f'{base}_nor_gl{suffix}')}",
+                 f"shader_parameter/arm_tex = {self.res('Texture2D', f'{base}_arm{suffix}')}",
+                 f"shader_parameter/noise_tex = {self.res('Texture2D', 'res://assets/fx/noise.png')}",
+                 f"shader_parameter/tiling = {f(1.0 / size)}"]
+        for name, value in params.items():
+            if isinstance(value, bool):
+                text = "true" if value else "false"
+            elif isinstance(value, (tuple, list)):
+                text = f"Color({f(value[0])}, {f(value[1])}, {f(value[2])}, 1)"
+            elif isinstance(value, str):
+                text = self.res("Texture2D", value)
+            else:
+                text = f(value)
+            props.append(f"shader_parameter/{name} = {text}")
+        return self.subres("ShaderMaterial", "surf:" + key, props)
+
     # --- noeuds -----------------------------------------------------------
     def unique(self, base):
         self._count[base] = self._count.get(base, 0) + 1

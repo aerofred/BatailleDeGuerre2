@@ -6,16 +6,19 @@ extends Node3D
 
 const TERRAIN_CHUNK := 48            # noeuds du relief par troncon de maillage
 const TREE_CHUNK := 48.0             # cote d'un bosquet (m) : un MultiMesh chacun
-const TREE_NEAR := 55.0              # au-dela, les arbres sont des silhouettes simples
+const TREE_NEAR := 55.0              # au-dela, les arbres sont des portraits sur plans croises
 const FAR_CHUNK := 240.0
 const TREE_MODELS := [
-	["res://assets/models/nature/pine_tree.glb", 5.0, 1.0],        # pin : hauteur du modele, finesse
-	["res://assets/models/bod/tree_orchard_a.glb", 1.0, 1.0],      # fruitiers : echelle directe
-	["res://assets/models/bod/tree_orchard_b.glb", 1.0, 1.0],
-	["", 1.0, 1.0],                                                # arbre lointain : silhouette seule
-	["res://assets/models/nature/cedar_tree.glb", 12.0, 1.0],      # arbre d'un bosquet
-	["res://assets/models/nature/pine_tree.glb", 5.0, 0.42],       # peuplier : un pin etroit
+	# modele, hauteur du modele (1 : echelle directe), finesse, portrait lointain, hauteur du portrait,
+	# teinte du feuillage (lineaire ; la meme que TEINTES de tools/tree_cards.py, qui l'applique aux portraits)
+	["res://assets/models/nature/pine_tree.glb", 5.0, 1.0, "pine", 5.0, Vector3(0.45, 0.6, 0.26)],       # pin
+	["res://assets/models/bod/tree_orchard_a.glb", 1.0, 1.0, "orchard_a", 3.605, Vector3.ONE],           # fruitiers
+	["res://assets/models/bod/tree_orchard_b.glb", 1.0, 1.0, "orchard_b", 3.702, Vector3.ONE],
+	["", 1.0, 1.0, "cedar", 1.0, Vector3.ONE],                                       # foret des collines : portrait seul
+	["res://assets/models/nature/cedar_tree.glb", 12.0, 1.0, "cedar", 12.0, Vector3(0.7, 1.0, 0.6)],     # arbre d'un bosquet
+	["res://assets/models/nature/pine_tree.glb", 5.0, 0.42, "pine", 5.0, Vector3(0.45, 0.6, 0.26)],      # peuplier : un pin etroit
 ]
+const TREE_CARDS := "res://assets/models/nature/cards/%s.png"
 
 var nav_map: RID
 var vehicle_nav_map: RID
@@ -108,20 +111,38 @@ func _terrain_material(outer: bool) -> ShaderMaterial:
 	var normal := []
 	var tints := PackedColorArray()
 	var scales := PackedFloat32Array()
+	var roughs := PackedFloat32Array()
+	var dries := PackedFloat32Array()
+	var macros := PackedFloat32Array()
 	for layer: Dictionary in layers:
 		albedo.append(layer["albedo"])
 		normal.append(layer["normal"])
 		tints.append(layer["tint"])
 		scales.append(layer["scale"])
+		roughs.append(layer.get("rough", 0.95))
+		dries.append(layer.get("dry", 0.0))
+		macros.append(layer.get("macro", 0.0))
 	while albedo.size() < 9:
 		albedo.append(albedo[0])
 		normal.append(normal[0])
 		tints.append(Color.WHITE)
 		scales.append(0.2)
+		roughs.append(0.95)
+		dries.append(0.0)
+		macros.append(0.0)
 	mat.set_shader_parameter("albedo_tex", albedo)
 	mat.set_shader_parameter("normal_tex", normal)
+	mat.set_shader_parameter("noise_tex", preload("res://assets/fx/noise.png"))
 	mat.set_shader_parameter("tint", tints)
 	mat.set_shader_parameter("scale", scales)
+	mat.set_shader_parameter("rough", roughs)
+	mat.set_shader_parameter("dry", dries)
+	mat.set_shader_parameter("macro_mix", macros)
+	if _info.has("macro"):
+		mat.set_shader_parameter("macro_tex", _info["macro"])
+		mat.set_shader_parameter("macro_scale", _info["macro_scale"])
+		var mean: Color = _info["macro_mean"]
+		mat.set_shader_parameter("macro_mean", Vector3(mean.r, mean.g, mean.b))
 	mat.set_shader_parameter("layer_count", layers.size())
 	mat.set_shader_parameter("rock_layer", rock_index)
 	var rock_slope := float(_info.get("rock_slope", 0.0))
@@ -279,36 +300,45 @@ func _build_outskirts(material: Material) -> void:
 # Forets
 # ---------------------------------------------------------------------------
 
-## Silhouette d'un conifere (hauteur 1) : un tronc et trois cones, couleurs aux sommets.
-func _simple_tree(winter: bool) -> ArrayMesh:
+## Trois plans croises de hauteur 1 et de largeur `aspect`, pied a l'origine : le support d'un portrait d'arbre.
+func _card_mesh(aspect: float) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var sides := 7
-	var rings := [[0.0, 0.035, 0.22, 0.03, Color(0.3, 0.24, 0.18)], [0.16, 0.26, 0.55, 0.1, Color(0.16, 0.26, 0.16)],
-		[0.42, 0.2, 0.8, 0.07, Color(0.18, 0.29, 0.18)], [0.68, 0.13, 1.0, 0.0, Color(0.2, 0.31, 0.2)]]
-	for ring: Array in rings:
-		var y0: float = ring[0]
-		var r0: float = ring[1]
-		var y1: float = ring[2]
-		var r1: float = ring[3]
-		var color: Color = ring[4]
-		if winter and y0 > 0.1:
-			color = Color(0.13, 0.23, 0.17).lerp(Color(0.95, 0.97, 1.0), 0.5)
-		for i in sides:
-			var a0 := TAU * i / sides
-			var a1 := TAU * (i + 1) / sides
-			var p00 := Vector3(cos(a0) * r0, y0, sin(a0) * r0)
-			var p01 := Vector3(cos(a1) * r0, y0, sin(a1) * r0)
-			var p10 := Vector3(cos(a0) * r1, y1, sin(a0) * r1)
-			var p11 := Vector3(cos(a1) * r1, y1, sin(a1) * r1)
-			var n0 := Vector3(cos(a0), 0.45, sin(a0)).normalized()
-			var n1 := Vector3(cos(a1), 0.45, sin(a1)).normalized()
-			for tri: Array in [[p00, n0, p10, n0, p01, n1], [p01, n1, p10, n0, p11, n1]]:
-				for v in 3:
-					st.set_color(color)
-					st.set_normal(tri[v * 2 + 1])
-					st.add_vertex(tri[v * 2])
+	for i in 3:
+		var angle := PI * i / 3.0
+		var half := Vector3(cos(angle), 0.0, sin(angle)) * aspect * 0.5
+		var corners := [[-half, Vector2(0, 1)], [half, Vector2(1, 1)], [half + Vector3.UP, Vector2(1, 0)], [-half + Vector3.UP, Vector2(0, 0)]]
+		for index: int in [0, 2, 1, 0, 3, 2]:
+			st.set_uv(corners[index][1])
+			st.set_normal(Vector3.UP)
+			st.add_vertex(corners[index][0])
 	return st.commit()
+
+
+## Materiau d'un arbre proche : les textures du modele, le feuillage reteinte, la neige en hiver.
+func _tree_material(source: BaseMaterial3D, tint: Vector3, winter: bool) -> Material:
+	if source == null:
+		return null
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://shaders/tree.gdshader")
+	material.set_shader_parameter("albedo_tex", source.albedo_texture)
+	material.set_shader_parameter("normal_tex", source.normal_texture)
+	material.set_shader_parameter("orm_tex", source.roughness_texture)
+	material.set_shader_parameter("tint", tint)
+	material.set_shader_parameter("snow", 0.8 if winter else 0.0)
+	return material
+
+
+## Materiau du portrait d'un arbre (enneige en hiver, s'il existe) et rapport largeur / hauteur de l'image.
+func _card_material(card: String, winter: bool) -> Array:
+	var path := TREE_CARDS % card
+	if winter and ResourceLoader.exists(TREE_CARDS % (card + "_snow")):
+		path = TREE_CARDS % (card + "_snow")
+	var texture: Texture2D = load(path)
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://shaders/tree_card.gdshader")
+	material.set_shader_parameter("card", texture)
+	return [material, float(texture.get_width()) / texture.get_height()]
 
 
 func _find_mesh(node: Node) -> MeshInstance3D:
@@ -322,7 +352,7 @@ func _find_mesh(node: Node) -> MeshInstance3D:
 
 
 ## Les arbres du fichier de relief : six nombres chacun (genre, x, y, z, lacet, taille), reunis par genre
-## et par bosquet ; de pres le modele, de loin une silhouette.
+## et par bosquet ; de pres le modele, de loin son portrait sur trois plans croises.
 func _build_trees() -> void:
 	var count: int = _info["tree_count"]
 	var far_count: int = _info["far_count"]
@@ -331,13 +361,9 @@ func _build_trees() -> void:
 	var offset: int = _info["tree_offset"]
 	var data := _bin.slice(offset, offset + (count + far_count) * 24).to_float32_array()
 	var winter: bool = get_meta("winter", false)
-	var simple := _simple_tree(winter)
-	var simple_material := StandardMaterial3D.new()
-	simple_material.vertex_color_use_as_albedo = true
-	simple_material.vertex_color_is_srgb = true
-	simple_material.roughness = 1.0
 	var meshes := []
 	var materials := []
+	var cards := {}                  # portrait -> [materiau, maillage]
 	for entry: Array in TREE_MODELS:
 		var mesh: Mesh = null
 		var material: Material = null
@@ -346,10 +372,13 @@ func _build_trees() -> void:
 			var source := _find_mesh(inst)
 			if source:
 				mesh = source.mesh
-				material = source.get_active_material(0)
+				material = _tree_material(source.get_active_material(0) as BaseMaterial3D, entry[5], winter)
 			inst.free()
 		meshes.append(mesh)
 		materials.append(material)
+		if not cards.has(entry[3]):
+			var made := _card_material(entry[3], winter)
+			cards[entry[3]] = [made[0], _card_mesh(made[1])]
 	# (genre, bosquet) -> transformations
 	var groups := {}
 	for i in count + far_count:
@@ -379,16 +408,16 @@ func _build_trees() -> void:
 			mm.transform_format = MultiMesh.TRANSFORM_3D
 			mm.instance_count = items.size()
 		near.mesh = meshes[kind]
-		far.mesh = simple
+		var card: Array = cards[TREE_MODELS[kind][3]]
+		far.mesh = card[1]
 		for i in items.size():
 			var pos: Vector3 = items[i][0] - center
 			var yaw: float = items[i][1]
 			var size: float = items[i][2]
 			var s := size if orchard else size / model_height
 			near.set_instance_transform(i, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(s * slim, s, s * slim)), pos - Vector3(0, 0.15, 0)))
-			var h := size * 3.6 if orchard else size
-			var width := h * (0.9 if orchard else (0.45 if kind == 5 else 1.0))
-			far.set_instance_transform(i, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(width, h, width)), pos - Vector3(0, 0.15, 0)))
+			var h: float = s * TREE_MODELS[kind][4]
+			far.set_instance_transform(i, Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3(h * slim, h, h * slim)), pos - Vector3(0, 0.15, 0)))
 		if meshes[kind] != null:
 			var node := MultiMeshInstance3D.new()
 			node.multimesh = near
@@ -400,7 +429,7 @@ func _build_trees() -> void:
 		var far_node := MultiMeshInstance3D.new()
 		far_node.multimesh = far
 		far_node.position = center
-		far_node.material_override = simple_material
+		far_node.material_override = card[0]
 		far_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if kind == 3 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		if meshes[kind] != null:
 			far_node.visibility_range_begin = TREE_NEAR + chunk * 0.7

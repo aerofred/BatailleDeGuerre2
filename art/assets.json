@@ -1,0 +1,325 @@
+{
+ "soldier_assault": {
+  "source": "BattleOfDuty/assets/originals/Soldier Standard v3.png",
+  "height_m": 1.8,
+  "trellis": {
+   "faces": 100000,
+   "res": 1024,
+   "atlas": 4096,
+   "model": "pixal3d"
+  },
+  "metal": 0.0,
+  "parts": {
+   "head": {
+    "crop": [
+     384,
+     14,
+     256
+    ],
+    "cut": [
+     [
+      444,
+      150
+     ],
+     [
+      466,
+      204
+     ],
+     [
+      476,
+      214
+     ],
+     [
+      548,
+      214
+     ],
+     [
+      558,
+      204
+     ],
+     [
+      580,
+      150
+     ]
+    ],
+    "keep": [
+     512,
+     110
+    ],
+    "upright": true,
+    "rough": 0.75,
+    "weld": 0.02,
+    "shows": "the helmeted head and shoulders of this exact soldier: a combat helmet with a camouflage fabric cover and a black night-vision mount on its front, dark ballistic goggles, a steel mesh mask over the lower face, a camouflage collar around the neck, no skin visible, woven fabric, stitched seams",
+    "what": "soldier",
+    "faces": 40000,
+    "atlas": 2048
+   },
+   "hand_r": {
+    "crop": [
+     190,
+     447,
+     176
+    ],
+    "cut": [
+     [
+      279,
+      488
+     ],
+     [
+      317,
+      500
+     ]
+    ],
+    "keep": [
+     270,
+     545
+    ],
+    "weld": 0.012,
+    "shows": "the gloved hand of this exact soldier seen from its side: a tan tactical glove with stitched seams and a hard knuckle guard on the back of the hand, four fingers side by side and slightly bent, the thumb apart, the glove cuff coming out of a camouflage sleeve cuff",
+    "what": "gloved hand",
+    "details": "The glove is the same tan leather and fabric all around, with stitched seams between the fingers; no bare skin, no fingernails.",
+    "faces": 15000,
+    "atlas": 1024
+   },
+   "hand_l": {
+    "crop": [
+     659,
+     452,
+     176
+    ],
+    "cut": [
+     [
+      708,
+      500
+     ],
+     [
+      747,
+      488
+     ]
+    ],
+    "keep": [
+     752,
+     545
+    ],
+    "weld": 0.012,
+    "shows": "the gloved hand of this exact soldier seen from its side: a tan tactical glove with stitched seams and a hard knuckle guard on the back of the hand, four fingers side by side and slightly bent, the thumb apart, the glove cuff coming out of a camouflage sleeve cuff",
+    "what": "gloved hand",
+    "details": "The glove is the same tan leather and fabric all around, with stitched seams between the fingers; no bare skin, no fingernails.",
+    "faces": 15000,
+    "atlas": 1024
+   }
+  },
+  "tilt": 6.7
+ },
+ "soldier_light": {
+  "source": "BattleOfDuty/assets/originals/Soldier Light v3.png",
+  "height_m": 1.8,
+  "trellis": {
+   "faces": 100000,
+   "res": 1024,
+   "atlas": 4096,
+   "model": "pixal3d"
+  },
+  "metal": 0.0,
+  "parts": {
+   "head": {
+    "crop": [
+     384,
+     14,
+     256
+    ],
+    "cut": [
+     [
+      444,
+      150
+     ],
+     [
+      466,
+      204
+     ],
+     [
+      476,
+      214
+     ],
+     [
+      548,
+      214
+     ],
+     [
+      558,
+      204
+     ],
+     [
+      580,
+      150
+     ]
+    ],
+    "keep": [
+     512,
+     110
+    ],
+    "upright": true,
+    "rough": 0.75,
+    "weld": 0.02,
+    "shows": "the helmeted head and shoulders of this exact soldier: a combat helmet with a camouflage fabric cover and a black night-vision mount on its front, dark ballistic goggles, a steel mesh mask over the lower face, a camouflage collar around the neck, no skin visible, woven fabric, stitched seams",
+    "what": "soldier",
+    "faces": 40000,
+    "atlas": 2048,
+    "seed": 7
+   },
+   "hand_r": {
+    "crop": [
+     190,
+     447,
+     176
+    ],
+    "cut": [
+     [
+      279,
+      488
+     ],
+     [
+      317,
+      500
+     ]
+    ],
+    "keep": [
+     270,
+     545
+    ],
+    "weld": 0.012,
+    "shows": "the gloved hand of this exact soldier seen from its side: a tan tactical glove with stitched seams and a hard knuckle guard on the back of the hand, four fingers side by side and slightly bent, the thumb apart, the glove cuff coming out of a camouflage sleeve cuff",
+    "what": "gloved hand",
+    "details": "The glove is the same tan leather and fabric all around, with stitched seams between the fingers; no bare skin, no fingernails.",
+    "faces": 15000,
+    "atlas": 1024
+   },
+   "hand_l": {
+    "crop": [
+     659,
+     452,
+     176
+    ],
+    "cut": [
+     [
+      708,
+      500
+     ],
+     [
+      747,
+      488
+     ]
+    ],
+    "keep": [
+     752,
+     545
+    ],
+    "weld": 0.012,
+    "shows": "the gloved hand of this exact soldier seen from its side: a tan tactical glove with stitched seams and a hard knuckle guard on the back of the hand, four fingers side by side and slightly bent, the thumb apart, the glove cuff coming out of a camouflage sleeve cuff",
+    "what": "gloved hand",
+    "details": "The glove is the same tan leather and fabric all around, with stitched seams between the fingers; no bare skin, no fingernails.",
+    "faces": 15000,
+    "atlas": 1024
+   }
+  },
+  "tilt": 6.0
+ },
+ "soldier_heavy": {
+  "source": "BattleOfDuty/assets/originals/Soldier Heavy v3.png",
+  "height_m": 1.8,
+  "trellis": {
+   "faces": 100000,
+   "res": 1024,
+   "atlas": 4096,
+   "model": "pixal3d"
+  },
+  "metal": 0.0,
+  "parts": {
+   "head": {
+    "crop": [
+     384,
+     14,
+     256
+    ],
+    "cut": [
+     [
+      400,
+      153
+     ],
+     [
+      624,
+      153
+     ]
+    ],
+    "keep": [
+     512,
+     110
+    ],
+    "upright": true,
+    "rough": 0.75,
+    "weld": 0.02,
+    "shows": "the helmeted head and shoulders of this exact soldier: a combat helmet with a camouflage fabric cover and a black night-vision mount on its front, dark ballistic goggles, a steel mesh mask over the lower face, a thick padded olive green neck guard around the neck, no skin visible, woven fabric, stitched seams",
+    "what": "soldier",
+    "faces": 40000,
+    "atlas": 2048,
+    "seed": 7,
+    "tilt": 13
+   },
+   "hand_r": {
+    "crop": [
+     190,
+     447,
+     176
+    ],
+    "cut": [
+     [
+      279,
+      488
+     ],
+     [
+      317,
+      500
+     ]
+    ],
+    "keep": [
+     270,
+     545
+    ],
+    "weld": 0.012,
+    "shows": "the gloved hand of this exact soldier seen from its side: a tan tactical glove with stitched seams and a hard knuckle guard on the back of the hand, four fingers side by side and slightly bent, the thumb apart, the glove cuff coming out of a camouflage sleeve cuff",
+    "what": "gloved hand",
+    "details": "The glove is the same tan leather and fabric all around, with stitched seams between the fingers; no bare skin, no fingernails.",
+    "faces": 15000,
+    "atlas": 1024
+   },
+   "hand_l": {
+    "crop": [
+     659,
+     452,
+     176
+    ],
+    "cut": [
+     [
+      708,
+      500
+     ],
+     [
+      747,
+      488
+     ]
+    ],
+    "keep": [
+     752,
+     545
+    ],
+    "weld": 0.012,
+    "shows": "the gloved hand of this exact soldier seen from its side: a tan tactical glove with stitched seams and a hard knuckle guard on the back of the hand, four fingers side by side and slightly bent, the thumb apart, the glove cuff coming out of a camouflage sleeve cuff",
+    "what": "gloved hand",
+    "details": "The glove is the same tan leather and fabric all around, with stitched seams between the fingers; no bare skin, no fingernails.",
+    "faces": 15000,
+    "atlas": 1024
+   }
+  },
+  "tilt": 3.8
+ }
+}

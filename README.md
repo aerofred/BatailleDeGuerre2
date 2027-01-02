@@ -44,6 +44,11 @@ Modes : `ffa`, `tdm`, `ctf`, `assault`, `survival`, `mission`. Cartes : `proving
 - Météo (`scripts/view/weather.gd`) : neige qui tombe sur le Pic Sentinelle, bruine sur les Quais, rien
   sous les toits.
 
+- Décors : matières photographiques à leur taille réelle, salissures, coulures, mousse, neige et pluie
+  ajoutées par le rendu, fenêtres, volets, portes et soubassements en volume, ciel photographié
+  (voir « Décors et textures »).
+- Soldats refaits d'après les planches avec la recette de GuerreDeLOmbre (voir « Soldats »).
+
 Restent à faire : l'écran partagé ; les ordres à l'escouade et la vision nocturne sur écran tactile ; les
 lunettes visibles sur le casque des autres soldats.
 
@@ -62,6 +67,86 @@ clients) ne lui envoient que des commandes.
 
 Repères : BattleOfDuty est main gauche (z vers l'avant, lacet positif à droite) ; ici
 (x, y, z) devient (x, y, −z) et le lacet change de signe. La conversion est faite à l'écriture de la carte.
+
+## Décors et textures
+
+Les cartes sont faites de blocs (les plans de BattleOfDuty) ; leur aspect vient de trois choses.
+
+- **Matières photographiques** (Poly Haven, CC0, 2048 pixels, liste dans `game/assets/textures/CREDITS.md`) :
+  `python tools/fetch_textures.py` les télécharge dans `game/assets/textures/<nom>/`. Le tableau `TAILLE`
+  de cet outil donne la largeur réelle d'une répétition, en mètres : c'est l'échelle du rendu.
+- **`game/shaders/surface.gdshader`** (murs, toits, objets) : la matière est projetée dans le repère du
+  monde (aucune texture étirée, quelle que soit la taille du bloc), puis le rendu ajoute ce qui distingue
+  un mur réel d'un papier peint — variation de teinte sur plusieurs mètres, salissure au pied, coulures
+  sous les rives, mousse, arêtes adoucies et usées, neige posée sur le dessus (cartes d'hiver), surfaces
+  mouillées (pluie). Chaque bloc transmet pour cela la hauteur du sol à son pied et celle du haut de son
+  bâtiment. Les réglages par matière sont dans `_materials()` de `tools/build_map.py`.
+- **`game/shaders/terrain.gdshader`** (sol) : jusqu'à neuf revêtements à leur taille réelle, relus à une
+  autre échelle au loin, modulés par une « vue d'avion » de 90 m (plaques rases, zones plus vertes), herbe
+  jaunie par endroits, limites irrégulières entre revêtements, flaques sous la pluie. Les revêtements sont
+  dans `GROUNDS` de `tools/build_map.py`.
+
+`tools/build_map.py` ajoute aux blocs des maisons ce que les plans n'ont pas : fenêtres à petits bois,
+volets, appuis et linteaux de pierre, portes, soubassements. Ces ajouts n'ont pas de collision : le jeu
+reste celui des plans.
+
+Le ciel des cartes de jour est un panorama photographié (`python tools/fetch_sky.py`), tourné pour que son
+soleil soit celui de la carte ; il donne aussi la lumière ambiante. L'outil plafonne le soleil de l'image :
+sans cela il éclairerait la scène une seconde fois, sans ombres.
+
+Les arbres sont des modèles jusqu'à 90 m environ (`game/shaders/tree.gdshader` : feuillage reteinté, neige
+en hiver), puis leur portrait sur trois plans croisés (`game/shaders/tree_card.gdshader`), qui sert aussi
+aux forêts des collines. `python tools/tree_cards.py` refait les portraits avec Blender ; la teinte du
+feuillage est dans `ARBRES` de cet outil et dans `TREE_MODELS` de `game/scripts/world/map_root.gd`.
+
+Après un changement : `python tools/build_map.py` (toutes les cartes, ou un nom), puis
+`godot --headless --path game --import`.
+
+## Soldats
+
+Les trois soldats (léger, assaut, lourd) sont refaits d'après les planches de BattleOfDuty
+(`assets\originals\Soldier Light|Standard|Heavy v3.png`) avec la recette de GuerreDeLOmbre : forme par
+pixal3d, repeint en seize vues par FLUX, tête et mains refaites à part en gros plan puis greffées. Ils
+gardent le squelette (24 os) et les clips de l'ancien modèle : `game/assets/models/soldier/soldier.glb`
+(30 000 triangles par soldat, couleur 4096 × 2048), une image de couleur par tenue à côté, échangée par
+`game/scripts/view/soldier_view.gd`. Les bras de la vue subjective ne changent pas.
+
+Refaire un soldat (`A` = `art/soldier_<niveau>`, niveau `assault`, `light` ou `heavy` ; réglages dans
+`art/assets.json`) :
+
+    python tools/gpulock.py 1 "forme" -- python tools/assetgen.py mesh soldier_<niveau> --pick 0 --gpu 1
+    cp A/raw.glb A/raw_pixal.glb
+    python tools/reproject.py A/raw_pixal.glb A/raw_photo.glb --view A/photo_front.png:pixal
+    python tools/gpulock.py 1 "repeint" -- python tools/repaint.py A/raw_photo.glb A/raw_repaint.glb --what "soldier" --preset character --photo A/vue_front.png:0 --photo A/vue_right.png:90 --photo A/vue_back.png:180 --photo A/vue_left.png:270 --gpu 1
+    python tools/reproject.py A/raw_repaint.glb A/raw.glb --view A/photo_front.png:pixal
+    python tools/gpulock.py 1 "gros plans" -- python tools/parts.py soldier_<niveau> --only image --gpu 1 --mesh-gpu 1
+    # pour head, hand_r et hand_l, un verrou par ligne :
+    python tools/gpulock.py 1 "forme" -- python tools/parts.py soldier_<niveau> --only mesh --part head --gpu 1 --mesh-gpu 1
+    python tools/gpulock.py 1 "repeint" -- python tools/parts.py soldier_<niveau> --only paint --part head --gpu 1 --mesh-gpu 1
+    # sans carte graphique : greffe, aplomb, pose sur le squelette, tenues, fichier du jeu
+    python tools/soldier_build.py <niveau>
+    godot --headless --path game --import
+    python tools/soldier_pack.py --godot
+    godot --headless --path game --import
+
+`tools/blender/skin_soldier.py` cale le nouveau maillage sur l'ancien, l'allège, reporte les poids, rend
+la tête et les mains rigides, enroule les doigts (`--curl`, le squelette n'en a pas), met les semelles à
+plat et pose les brassards d'équipe. `tools/soldier_skin.py` fait les cinq tenues par report de teinte
+depuis les planches. Regarder chaque morceau avec `tools/blender/preview.py` avant la greffe : c'est là
+que les inventions de pixal3d se voient. Exemple : la monture de vision nocturne qui dépassait du casque
+sur le gros plan devenait une crête sur tout le casque ; elle a été effacée de `parts/head.png` au-dessus
+du casque avant de refaire la forme (`parts.py --only mesh --part head --force`, puis `--only paint`).
+Les sources lourdes de `art/` ne sont pas dans le dépôt.
+
+## Cartes graphiques partagées
+
+Les générations (formes 3D, repeints, captures de mouvement) et les rendus se partagent les deux cartes
+graphiques de ce poste avec d'autres projets. `python tools/gpulock.py <carte> "<travail>" -- commande...`
+attend son tour : un fichier par carte dans `C:\Worldspaces\gpu-locks\` (`cuda0.lock` : RTX 4070 SUPER,
+celle de l'écran ; `cuda1.lock` : RTX 5080), créé en exclusivité, effacé à la fin, un verrou par travail.
+L'attente passe par une file (`cuda<N>.queue\<millisecondes>-<PID>.ticket`) : premier arrivé, premier servi,
+pour que deux projets qui enchaînent leurs travaux alternent.
+Godot désigne les cartes dans le même ordre : `--gpu-index 0` est la 4070, `--gpu-index 1` la 5080.
 
 ## Essais
 

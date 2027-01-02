@@ -15,6 +15,7 @@ import sys
 
 from PIL import Image, ImageFilter
 
+from fetch_textures import MACRO, TAILLE as SIZES
 from mapkit import L_SOLID, L_TERRAIN, Scene, f, vec3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,20 +27,33 @@ PORT = "res://assets/models/port/"
 L_RAIL = 8                      # arrete les corps, pas les balles (garde-corps de la tour ronde)
 NAMES = ["proving", "village", "airport", "harbor", "summit", "valley"]
 
-# Sols : indice GroundType de BattleOfDuty -> (textures, suffixe, echelle, teinte)
+# Sols : indice GroundType de BattleOfDuty -> (matiere Poly Haven, teinte, rugosite, part de jaunissement,
+# part de la grande texture "vue d'avion" de la carte, qui fait varier la teinte sur des dizaines de metres)
 GROUNDS = [
-    ("sparse_grass/sparse_grass", "_2k.jpg", 0.22, (0.74, 1.0, 0.6)),            # herbe
-    ("gravel_floor_02/gravel_floor_02", "_2k.jpg", 0.25, (1, 1, 1)),             # gravier
-    ("asphalt_06/asphalt_06", "_2k.jpg", 0.2, (1, 1, 1)),                        # asphalte
-    ("cobblestone_floor_08", "_1k.png", 0.3, (1, 1, 1)),                         # pave
-    ("brown_mud_02", "_1k.png", 0.25, (0.95, 0.9, 0.8)),                         # terre
-    ("concrete_floor_worn_001/concrete_floor_worn_001", "_2k.jpg", 0.22, (1, 1, 1)),  # beton
-    ("snow_02", "_1k.png", 0.18, (1.5, 1.52, 1.56)),                             # neige (texture grise : la teinte la blanchit)
-    ("snow_01", "_1k.png", 0.25, (1.28, 1.3, 1.35)),                             # piste damee
-    ("rock_06", "_1k.png", 0.12, (0.78, 0.9, 1.12)),                             # roche (granite gris)
+    ("forrest_ground_01", (0.46, 0.6, 0.32), 0.95, 0.5, 1.0) ,  # herbe
+    ("gravel_floor_02", (0.8, 0.8, 0.8), 0.95, 0.0, 0.25),       # gravier
+    ("asphalt_04", (0.6, 0.6, 0.62), 0.85, 0.0, 0.15),            # asphalte
+    ("cobblestone_floor_08", (0.9, 0.9, 0.9), 0.8, 0.0, 0.0),    # pave
+    ("grass_path_2", (0.78, 0.74, 0.66), 0.9, 0.0, 0.5),         # terre
+    ("concrete_floor_worn_001", (0.8, 0.8, 0.8), 0.85, 0.0, 0.1),  # beton
+    ("snow_02", (1.5, 1.52, 1.56), 0.8, 0.0, 0.6),               # neige (photographie grise : la teinte la blanchit)
+    ("snow_01", (1.28, 1.3, 1.35), 0.7, 0.0, 0.3),               # piste damee
+    ("rock_face_03", (0.95, 1.0, 1.08), 0.9, 0.0, 0.0),          # roche
 ]
+SKY_SUN = 34.2         # azimut du soleil dans l'image du ciel, en degres a droite de son centre
 # Sol des abords (OutskirtsGround) -> GroundType
 OUTSKIRTS_GROUND = [0, 0, 0, 5, 6]
+
+
+def mean_color(asset):
+    """Couleur moyenne (lineaire) de la photographie d'une matiere."""
+    image = Image.open(os.path.join(HERE, "..", "game", "assets", "textures", asset, asset + "_diff_2k.jpg")).convert("RGB").resize((64, 64), Image.BOX)
+    total = [0.0, 0.0, 0.0]
+    for pixel in list(image.getdata()):
+        for i in range(3):
+            c = pixel[i] / 255.0
+            total[i] += c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    return [v / (64 * 64) for v in total]
 
 
 def seed_of(box):
@@ -87,6 +101,7 @@ class Builder:
         self.heights = struct.unpack_from(f"<{int(t['nx']) * int(t['nz'])}f", self.raw, 0)
         self.hn = (int(t["nx"]), int(t["nz"]), t["cell"])
         self.outer = None
+        self.water_level = self.plan["water"][0][4] if self.plan["water"] else None
         self.groups_made = set()
         self._materials()
 
@@ -94,27 +109,66 @@ class Builder:
     def _materials(self):
         s = self.s
         vc = ["vertex_color_use_as_albedo = true"]
+        common = {}
+        if self.winter:
+            common.update(snow=1.0, snow_tex=TEX + "snow_02/snow_02_diff_2k.jpg")
+        if self.plan["wetness"] > 0:
+            common["wet"] = min(1.0, self.plan["wetness"])
+        rust = (0.3, 0.16, 0.08)
+
+        def surf(key, asset, **kw):
+            params = dict(common)
+            params.update(kw)
+            return s.surface(key, f"{TEX}{asset}/{asset}", SIZES[asset], **params)
         m = {}
-        m["plaster"] = s.pbr("plaster", TEX + "rough_plaster_03", 0.3, color=(1.55, 1.5, 1.42), extra=vc)   # enduit clair : la texture est sombre
-        m["stone"] = s.pbr("stone", TEX + "stone_wall_02", 0.35, extra=vc)
-        m["concrete"] = s.pbr("concrete", TEX + "concrete_wall_006", 0.3, extra=vc)
-        m["tiles"] = s.pbr("tiles", TEX + "roof_tiles", 0.4, extra=vc)
-        m["wood"] = s.pbr("wood", TEX + "wood_planks_dirt", 0.45, extra=vc)
-        m["cobble"] = s.pbr("cobble", TEX + "cobblestone_floor_08", 0.3, extra=vc)
-        m["metal_green"] = s.pbr("metal_green", TEX + "green_metal_rust", 0.28, extra=vc)
-        m["metal_blue"] = s.pbr("metal_blue", TEX + "blue_metal_plate", 0.3, extra=vc)
-        m["metal_plate"] = s.pbr("metal_plate", TEX + "metal_plate", 0.4, extra=vc)
-        m["container"] = s.pbr("container", TEX + "container_side", 0.4, extra=vc)
-        m["bark"] = s.pbr("bark", TEX + "bark_brown_02", 0.5, extra=vc)
-        m["rock"] = s.pbr("rock", TEX + "rock_06", 0.2, extra=vc)
-        m["snow"] = s.pbr("snow", TEX + "snow_02", 0.2, color=(1.5, 1.52, 1.56), extra=vc)
-        m["hedge"] = s.pbr("hedge", TEX + "leafy_grass", 0.5, color=(0.5, 0.75, 0.4), extra=vc)
-        m["floor"] = s.pbr("floor", TEX + "concrete_floor_worn_001/concrete_floor_worn_001", 0.25, suffix="_2k.jpg", extra=vc)
-        m["asphalt"] = s.pbr("asphalt", TEX + "asphalt_06/asphalt_06", 0.2, suffix="_2k.jpg", extra=vc)
-        m["gravel"] = s.pbr("gravel", TEX + "gravel_floor_02/gravel_floor_02", 0.25, suffix="_2k.jpg", extra=vc)
+        # Enduits du village : trois mains differentes, teintees par maison.
+        m["plaster"] = surf("plaster", "painted_plaster_wall", grime=0.75, streaks=0.6, moss=0.3, macro=0.4, tint=(1.12, 1.1, 1.06))
+        m["plaster_b"] = surf("plaster_b", "white_rough_plaster", grime=0.7, streaks=0.5, moss=0.35, macro=0.35)
+        m["plaster_c"] = surf("plaster_c", "plastered_wall_04", grime=0.8, streaks=0.65, moss=0.3, macro=0.4, tint=(1.15, 1.12, 1.08))
+        m["stone"] = surf("stone", "castle_wall_varriation", grime=0.45, streaks=0.3, moss=0.55, macro=0.3)
+        m["stone_b"] = surf("stone_b", "stone_wall_04", grime=0.4, streaks=0.2, moss=0.6, macro=0.3)
+        m["stone_block"] = surf("stone_block", "castle_wall_varriation", grime=0.45, streaks=0.2, moss=0.5, macro=0.3, bevel=0.03, edge_wear=0.3)
+        for key, turn in (("tiles", False), ("tiles_t", True)):
+            m[key] = surf(key, "clay_roof_tiles_02", grime=0.0, streaks=0.0, macro=0.5, relief=1.4, top_turn=turn, tint=(0.8, 0.72, 0.68))
+        m["wood"] = surf("wood", "weathered_brown_planks", grime=0.45, streaks=0.25, macro=0.3, bevel=0.012, edge_wear=0.25)
+        m["planks"] = surf("planks", "dark_wooden_planks", grime=0.2, streaks=0.0, macro=0.3)
+        m["shutter"] = surf("shutter", "wood_shutter", grime=0.2, streaks=0.3, macro=0.35, bevel=0.01, edge_wear=0.6, neutral=0.85)
+        m["door"] = surf("door", "wooden_garage_door", grime=0.5, streaks=0.1, macro=0.15, bevel=0.015, edge_wear=0.2)
+        m["cobble"] = surf("cobble", "cobblestone_floor_08", grime=0.3, streaks=0.0, moss=0.3)
+        # Beton, parpaing, brique.
+        m["concrete"] = surf("concrete", "dirty_concrete", grime=0.6, streaks=0.6, macro=0.3, bevel=0.02, edge_wear=0.45)
+        m["concrete_wall"] = surf("concrete_wall", "concrete_wall_008", grime=0.7, streaks=0.8, macro=0.3)
+        m["blocks"] = surf("blocks", "concrete_brick_wall_001", grime=0.7, streaks=0.6, macro=0.3, bevel=0.02, edge_wear=0.3)
+        m["brick"] = surf("brick", "factory_brick", grime=0.6, streaks=0.5, macro=0.3, bevel=0.02, edge_wear=0.3)
+        m["floor"] = surf("floor", "concrete_floor_worn_001", grime=0.0, streaks=0.0, macro=0.35, bevel=0.02, edge_wear=0.3)
+        m["hangar_floor"] = surf("hangar_floor", "hangar_concrete_floor", grime=0.0, streaks=0.0, macro=0.3, tint=(1.5, 1.5, 1.5))
+        m["asphalt"] = surf("asphalt", "asphalt_04", grime=0.0, streaks=0.0)
+        m["gravel"] = surf("gravel", "gravel_floor_02", grime=0.0, streaks=0.0)
+        # Toles et aciers.
+        for key, asset, tint in (("tole_a", "factory_wall", (1, 1, 1)), ("tole_b", "corrugated_iron_02", (1.25, 1.3, 1.4)),
+                                 ("tole_c", "corrugated_iron", (1, 1, 1))):
+            m[key] = surf(key, asset, grime=0.55, streaks=0.8, macro=0.3, grime_color=rust, tint=tint)
+        for key, turn in (("tole_roof", False), ("tole_roof_t", True)):
+            m[key] = surf(key, "corrugated_iron", grime=0.0, streaks=0.0, macro=0.45, top_turn=turn, tint=(0.8, 0.82, 0.85))
+        m["shutter_metal"] = surf("shutter_metal", "painted_metal_shutter", grime=0.5, streaks=0.5, grime_color=rust)
+        m["paint"] = surf("paint", "rusty_metal_02", grime=0.5, streaks=0.7, macro=0.25, grime_color=rust, metal=0.4, bevel=0.015, edge_wear=0.4)
+        m["metal"] = surf("metal", "rusty_metal_sheet", grime=0.5, streaks=0.6, macro=0.3, grime_color=rust, bevel=0.015, edge_wear=0.5)
+        m["metal_red"] = surf("metal_red", "rusty_metal_04", grime=0.4, streaks=0.5, macro=0.3, grime_color=rust, bevel=0.015)
+        m["hull"] = surf("hull", "metal_plate_02", grime=0.3, streaks=0.7, macro=0.3, grime_color=rust)
+        m["tread"] = surf("tread", "metal_plate", grime=0.0, streaks=0.0, macro=0.3, tint=(0.75, 0.78, 0.8))
+        m["container"] = surf("container", "container_side", grime=0.4, streaks=0.6, grime_color=rust, bevel=0.02, edge_wear=0.5)
+        # Nature.
+        m["bark"] = surf("bark", "bark_brown_02", grime=0.3, streaks=0.0, moss=0.5, is_box=False)
+        m["chalet"] = surf("chalet", "wood_plank_wall", grime=0.5, streaks=0.4, macro=0.3, tint=(1.35, 1.2, 1.05))
+        m["deck"] = surf("deck", "wood_floor_deck", grime=0.0, streaks=0.0, macro=0.3)
+        m["rock"] = surf("rock", "rock_face_03", grime=0.2, streaks=0.0, moss=0.0 if self.winter else 0.6, macro=0.4, is_box=False, relief=1.3)
+        m["snow"] = surf("snow", "snow_02", grime=0.0, streaks=0.0, macro=0.12, tint=(1.5, 1.52, 1.56))
+        m["hedge"] = surf("hedge", "leafy_grass", grime=0.0, streaks=0.0, macro=0.5, relief=1.6, tint=(0.55, 0.8, 0.45))
+        m["round"] = surf("round", "dirty_concrete", grime=0.6, streaks=0.8, macro=0.3, is_box=False)
+        m["round_paint"] = surf("round_paint", "rusty_metal_02", grime=0.5, streaks=0.8, macro=0.25, grime_color=rust, metal=0.4, is_box=False)
         m["steel"] = s.material("steel", None, color=(0.3, 0.31, 0.33), extra=["roughness = 0.45", "metallic = 0.8"] + vc)
-        m["paint"] = s.material("paint", None, color=(1, 1, 1), extra=["roughness = 0.6"] + vc)
         m["glass"] = s.material("glass", None, color=(0.1, 0.16, 0.2), extra=["roughness = 0.08", "metallic = 0.6"] + vc)
+        m["pane"] = s.material("pane", None, color=(0.05, 0.07, 0.09), extra=["roughness = 0.06", "metallic = 0.85", "metallic_specular = 0.8"] + vc)
         m["mark"] = s.material("mark", None, color=(1, 1, 1), extra=["roughness = 0.8"] + vc)
         m["water"] = s.material("water", None, color=(0.05, 0.1, 0.12) if self.night else (0.12, 0.25, 0.27), extra=[
             "roughness = 0.06", "metallic = 0.3", "transparency = 1", "cull_mode = 2", "albedo_color = Color(%s, 0.86)" % (
@@ -128,36 +182,49 @@ class Builder:
         self.m = m
 
     # --- Boites visibles (reunies par materiau en MultiMesh) -----------------------
-    def box(self, material, cx, cy, cz, sx, sy, sz, tint=(1, 1, 1)):
-        """Boite visible, cotes du plan (z BoD)."""
+    def box(self, material, cx, cy, cz, sx, sy, sz, tint=(1, 1, 1), top=None):
+        """Boite visible, cotes du plan (z BoD). `top` : le haut de l'ouvrage dont elle fait partie (coulures)."""
         if sx <= 0 or sy <= 0 or sz <= 0:
             return
         key = (material, (int(cx // self.chunk), int(cz // self.chunk)) if self.big else (0, 0), "box")
-        self.boxes.setdefault(key, []).append((cx, cy, -cz, sx, sy, sz, tint))
+        self.boxes.setdefault(key, []).append((cx, cy, -cz, sx, sy, sz, tint, self.extra(cx, cy, cz, sy, top)))
+
+    def extra(self, cx, cy, cz, sy, top=None):
+        """Donnee libre d'une instance pour shaders/surface.gdshader : sol a son pied, haut de l'ouvrage, hasard, 1."""
+        foot = self.outer_h(cx, cz)
+        if self.water_level is not None and foot < self.water_level - 0.5:
+            foot = self.water_level          # sur l'eau (navire, quai) : le pied est la flottaison
+        rnd = ((int(cx * 7.31 + cz * 3.17 + cy * 1.93) * 2654435761) & 0xFFFF) / 65535.0
+        return (foot, cy + sy / 2 if top is None else top, rnd, 1.0)
 
     def round(self, material, cx, cy, cz, radius, height, tint=(1, 1, 1), shape="cyl"):
         key = (material, (0, 0), shape)
-        self.boxes.setdefault(key, []).append((cx, cy, -cz, radius * 2, height, radius * 2, tint))
+        self.boxes.setdefault(key, []).append((cx, cy, -cz, radius * 2, height, radius * 2, tint, self.extra(cx, cy, cz, height)))
 
-    def sbox(self, material, b, tint=(1, 1, 1), grow=0.0):
+    def shape(self, material, shape, cx, cy, cz, sx, sy, sz, tint=(1, 1, 1)):
+        """Boule ou cone (cotes du plan)."""
+        self.boxes.setdefault((material, (0, 0), shape), []).append((cx, cy, -cz, sx, sy, sz, tint, self.extra(cx, cy, cz, sy)))
+
+    def sbox(self, material, b, tint=(1, 1, 1), grow=0.0, top=None):
         self.box(material, (b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2,
-                 b[3] - b[0] + grow, b[4] - b[1] + grow, b[5] - b[2] + grow, tint)
+                 b[3] - b[0] + grow, b[4] - b[1] + grow, b[5] - b[2] + grow, tint, top)
 
     def flush_boxes(self):
         s = self.s
         unit = s.subres("BoxMesh", "unit_box", ["size = Vector3(1, 1, 1)"])
         cyl = s.subres("CylinderMesh", "unit_cyl", ["top_radius = 0.5", "bottom_radius = 0.5", "height = 1.0", "radial_segments = 24", "rings = 1"])
-        ball = s.subres("SphereMesh", "unit_ball", ["radius = 0.5", "height = 1.0", "radial_segments = 12", "rings = 6"])
+        ball = s.subres("SphereMesh", "unit_ball", ["radius = 0.5", "height = 1.0", "radial_segments = 16", "rings = 8"])
         cone = s.subres("CylinderMesh", "unit_cone", ["top_radius = 0.0", "bottom_radius = 0.5", "height = 1.0", "radial_segments = 4", "rings = 1"])
         s.group("Dress")
         n = 0
         for (material, _chunk, shape), items in sorted(self.boxes.items(), key=lambda kv: str(kv[0])):
             n += 1
             buf = []
-            for cx, cy, cz, sx, sy, sz, tint in items:
-                buf += [sx, 0, 0, cx, 0, sy, 0, cy, 0, 0, sz, cz, tint[0], tint[1], tint[2], 1]
+            for cx, cy, cz, sx, sy, sz, tint, extra in items:
+                buf += [sx, 0, 0, cx, 0, sy, 0, cy, 0, 0, sz, cz, tint[0], tint[1], tint[2], 1, *extra]
             mesh = {"box": unit, "cyl": cyl, "ball": ball, "cone": cone}[shape]
-            mm = s.subres("MultiMesh", f"mm{n}", ["transform_format = 1", "use_colors = true", f"instance_count = {len(items)}",
+            mm = s.subres("MultiMesh", f"mm{n}", ["transform_format = 1", "use_colors = true", "use_custom_data = true",
+                                                  f"instance_count = {len(items)}",
                                                   f"mesh = {mesh}", "buffer = PackedFloat32Array(" + ", ".join(f(v) for v in buf) + ")"])
             props = [f"multimesh = {mm}", f"material_override = {self.m[material]}"]
             if material in ("mark", "water", "skyline"):
@@ -201,14 +268,11 @@ class Builder:
             rise = int(rise)
             cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
             # Materiau selon le batiment que le pan couvre.
-            mat = "tiles"
+            # Les rangs de tuiles et les ondes de tole suivent la pente : la projection du dessus tourne avec elle.
             kind = self.building_kind_at(cx, cz)
-            if kind == 2:
-                mat = "metal_plate"
-            elif kind == 4 or self.winter:
-                mat = "snow"
+            mat = ("tole_roof" if kind in (2, 3, 5) else "tiles") + ("_t" if rise < 2 else "")
             if low > base + 0.01:
-                self.box(mat, cx, (base + low) / 2, cz, x1 - x0, low - base, z1 - z0)
+                self.box({0: "plaster", 4: "chalet"}.get(kind, "concrete_wall"), cx, (base + low) / 2, cz, x1 - x0, low - base, z1 - z0)
             run, width = (x1 - x0, z1 - z0) if rise < 2 else (z1 - z0, x1 - x0)
             h = high - low
             if h <= 0.005:
@@ -237,8 +301,10 @@ class Builder:
         crate = BOD + "crate.glb"
         containers = [PORT + "container_red.glb", PORT + "container_blue.glb", PORT + "container_green.glb"]
         car_tints = [(0.75, 0.1, 0.08), (0.12, 0.2, 0.5), (0.8, 0.8, 0.78), (0.1, 0.1, 0.11), (0.5, 0.52, 0.5), (0.2, 0.35, 0.2)]
-        house_tints = [(0.93, 0.88, 0.78), (0.88, 0.8, 0.68), (0.95, 0.93, 0.88), (0.85, 0.78, 0.7), (0.9, 0.84, 0.7), (0.8, 0.82, 0.8)]
+        house_tints = [(1.0, 0.93, 0.78), (1.0, 0.84, 0.62), (1.02, 1.0, 0.95), (0.98, 0.8, 0.7), (1.0, 0.9, 0.68), (0.88, 0.9, 0.86),
+                       (1.0, 0.86, 0.76), (0.95, 0.88, 0.8)]
         box_tints = [(0.62, 0.2, 0.16), (0.18, 0.32, 0.55), (0.2, 0.45, 0.3), (0.7, 0.55, 0.15), (0.5, 0.5, 0.52)]
+        plasters = ["plaster", "plaster_b", "plaster_c"]
         for i, b in enumerate(plan["solids"]):
             style = b[6]
             sx, sy, sz = b[3] - b[0], b[4] - b[1], b[5] - b[2]
@@ -254,14 +320,16 @@ class Builder:
                     self.sbox("concrete", b)
                     continue
                 elif sy >= 10 and max(sx, sz) <= 6:
-                    self.sbox("concrete", b)
+                    self.sbox("concrete_wall", b)
                     self.box("floor", cx, b[4] + 0.06, cz, sx + 0.3, 0.12, sz + 0.3)
                     continue
                 else:
-                    mat, tint = [("plaster", (0.86, 0.82, 0.74)), ("metal_green", (1, 1, 1)), ("metal_plate", (0.62, 0.66, 0.7))][seed % 3]
+                    # Batiment ferme du terrain d'essai : parpaing, brique ou tole, sur un soubassement, sous une dalle.
+                    mat, tint = [("blocks", (1, 1, 1)), ("brick", (1, 1, 1)), ("tole_b", (1, 1, 1))][seed % 3]
                     self.sbox(mat, b, tint)
-                    self.box("floor", cx, b[4] + 0.06, cz, sx + 0.3, 0.12, sz + 0.3)
-                    self.box("concrete", cx, b[1] + 0.2, cz, sx + 0.12, 0.4, sz + 0.12)
+                    self.box("floor", cx, b[4] + 0.08, cz, sx + 0.36, 0.16, sz + 0.36)
+                    self.box("concrete", cx, b[1] + 0.22, cz, sx + 0.12, 0.44, sz + 0.12)
+                    self.block_details(b, seed)
                     continue
             if style == "crate":
                 nx, ny, nz = max(1, round(sx / 1.2)), max(1, round(sy / 1.2)), max(1, round(sz / 1.2))
@@ -330,54 +398,59 @@ class Builder:
                 self.round("bark", cx, cy, cz, min(sx, sz) / 2, sy, (0.75, 0.7, 0.65))
                 self.trees.append((0, cx, b[1], -cz, (seed % 628) * 0.01, sy))
             elif style == "boulder":
-                self.boxes.setdefault(("rock", (0, 0), "ball"), []).append((cx, b[1] + sy * 0.42, -cz, sx * 1.25, sy * 1.25, sz * 1.25,
-                                                                           (0.95, 1.1, 1.35) if self.winter else (0.8, 0.8, 0.8)))
+                self.shape("rock", "ball", cx, b[1] + sy * 0.42, cz, sx * 1.25, sy * 1.25, sz * 1.25,
+                           (0.95, 1.0, 1.1) if self.winter else (1, 1, 1))
             elif style in ("fuel_tank", "station_tower"):
                 r = min(sx, sz) / 2
                 if style == "fuel_tank":
-                    self.round("paint", cx, cy, cz, r, sy, (0.82, 0.83, 0.8))
+                    self.round("round_paint", cx, cy, cz, r, sy, (0.9, 0.91, 0.88))
                     self.round("steel", cx, b[4] + 0.04, cz, r * 1.02, 0.08)
+                    self.round("round", cx, b[1] + 0.12, cz, r * 1.06, 0.24)
                 else:
-                    self.round("concrete", cx, cy, cz, r, sy, (0.8, 0.82, 0.85))
+                    self.round("round", cx, cy, cz, r, sy, (0.9, 0.92, 0.95))
             elif style == "radome":
-                self.boxes.setdefault(("paint", (0, 0), "ball"), []).append((cx, cy, -cz, sx, sy, sz, (0.92, 0.93, 0.95)))
+                self.shape("round_paint", "ball", cx, cy, cz, sx, sy, sz, (1.0, 1.0, 1.02))
             elif style == "house":
-                self.sbox("plaster", b, house_tints[seed % len(house_tints)])
-                self.box("stone", cx, b[1] + 0.25, cz, sx + 0.1, 0.5, sz + 0.1, (0.8, 0.78, 0.74))
+                self.sbox(plasters[seed % 3], b, house_tints[seed % len(house_tints)])
+                self.box("stone", cx, b[1] + 0.3, cz, sx + 0.12, 0.6, sz + 0.12, (0.85, 0.83, 0.8), top=b[1] + 0.6)
                 self.house_details(b, seed)
-            elif style in ("church", "tower", "wall", "pillar", "bridge", "stone_wall"):
-                self.sbox("stone", b, (0.9, 0.88, 0.84) if style != "bridge" else (0.75, 0.75, 0.75))
-                if style == "stone_wall" and self.winter:
-                    self.box("snow", cx, b[4] + 0.05, cz, sx + 0.06, 0.1, sz + 0.06)
+            elif style in ("church", "tower", "wall", "bridge", "stone_wall"):
+                self.sbox("stone" if style != "stone_wall" else "stone_b", b, (1, 1, 1) if style != "bridge" else (0.85, 0.85, 0.85))
+                if style == "wall":                      # chaperon de pierres plates
+                    self.box("stone_block", cx, b[4] + 0.05, cz, sx + 0.1, 0.1, sz + 0.1, (0.8, 0.8, 0.78))
+            elif style == "pillar":
+                self.sbox("stone_block", b)
             elif style == "step":
-                self.sbox("wood" if bi >= 0 or self.inside_building(cx, cz) else "stone", b, (0.85, 0.8, 0.75))
+                self.sbox("wood" if bi >= 0 or self.inside_building(cx, cz) else "stone_block", b, (0.85, 0.8, 0.75) if bi >= 0 else (1, 1, 1))
             elif style == "hall_roof":
                 self.sbox("wood", b, (0.7, 0.6, 0.5))
             elif style == "house_wall":
+                btop = self.buildings[bi]["box"][4] if bi >= 0 else None
                 if kind == 0:
-                    self.sbox("plaster", b, btint)
+                    self.sbox(plasters[bi % 3], b, btint, top=btop)
                 elif kind == 1:
-                    self.sbox("concrete", b, (0.92, 0.92, 0.9))
+                    self.sbox("concrete_wall", b, (1.05, 1.05, 1.03), top=btop)
                 elif kind == 2:
-                    mat = ["metal_green", "metal_blue", "metal_plate"][bi % 3]
-                    self.sbox(mat, b, (0.8, 0.82, 0.85) if mat == "metal_plate" else (1, 1, 1))
+                    self.sbox(["tole_a", "tole_b", "tole_c"][bi % 3], b, top=btop)
                 elif kind == 3:
-                    self.sbox("paint", b, (0.86, 0.87, 0.84))
+                    self.sbox("paint", b, (0.92, 0.93, 0.9), top=btop)
                 elif kind == 4:
-                    self.sbox("bark", b, (0.8, 0.62, 0.45))
+                    self.sbox("chalet", b, top=btop)
                 else:
-                    self.sbox("metal_plate", b, (0.72, 0.76, 0.8))
+                    self.sbox("concrete_wall", b, (0.92, 0.95, 1.0), top=btop)
+                self.plinth(b, kind)
             elif style == "floor":
-                self.sbox("wood" if kind in (0, 4, -1) else ("steel" if kind == 3 else "floor"), b, (0.8, 0.72, 0.62) if kind in (0, 4, -1) else (1, 1, 1))
+                if kind in (0, 4, -1):
+                    self.sbox("planks", b, (1.25, 1.15, 1.05))
+                else:
+                    self.sbox("tread" if kind == 3 else "hangar_floor", b)
             elif style == "roof":
                 if kind == 2:
-                    self.sbox("metal_plate", b, (0.6, 0.63, 0.66))
+                    self.sbox("tole_roof", b)
                 elif kind == 3:
-                    self.sbox("paint", b, (0.8, 0.81, 0.78))
-                elif kind in (4, 5) or self.winter:
-                    self.sbox("snow", b)
+                    self.sbox("paint", b, (0.85, 0.86, 0.83))
                 else:
-                    self.sbox("floor", b, (0.85, 0.82, 0.78))
+                    self.sbox("floor", b, (0.9, 0.88, 0.85))
             elif style in ("ladder", "railing", "stair_rail", "tower_rail", "snow_fence", "radar", "lamppost", "mast", "pylon"):
                 if style == "lamppost":
                     self.round("steel", cx, cy, cz, 0.09, sy, (0.6, 0.6, 0.6))
@@ -388,50 +461,54 @@ class Builder:
                     self.sbox("steel", b, (0.75, 0.76, 0.78) if style != "ladder" else (0.5, 0.5, 0.5))
             elif style == "radio_mast":
                 self.sbox("concrete", b)
-            elif style in ("desk", "cabin_desk", "deck", "woodpile"):
-                self.sbox("wood" if style != "woodpile" else "bark", b, (0.75, 0.62, 0.48) if style != "deck" else (0.8, 0.7, 0.6))
+            elif style == "deck":
+                self.sbox("deck", b)
+            elif style in ("desk", "cabin_desk", "woodpile"):
+                self.sbox("wood" if style != "woodpile" else "bark", b, (0.9, 0.8, 0.7))
             elif style == "bunk":
-                self.sbox("paint", b, (0.35, 0.4, 0.3))
+                self.sbox("paint", b, (0.38, 0.44, 0.32))
             elif style == "column":
-                self.sbox("concrete", b, (0.95, 0.95, 0.93))
+                self.sbox("concrete", b, (1.05, 1.05, 1.03))
             elif style == "control_tower":
-                self.sbox("concrete", b, (0.9, 0.9, 0.88))
+                self.sbox("concrete_wall", b, (1.02, 1.02, 1.0))
             elif style == "tower_cab":
                 self.sbox("glass", b)
                 self.box("concrete", cx, b[4] + 0.15, cz, sx + 0.8, 0.3, sz + 0.8)
                 self.box("concrete", cx, b[1] + 0.15, cz, sx + 0.8, 0.3, sz + 0.8)
             elif style == "hedge":
-                self.box("stone", cx, b[1] + 0.3, cz, sx, 0.6, sz, (0.8, 0.78, 0.74))
+                self.box("stone_b", cx, b[1] + 0.3, cz, sx, 0.6, sz)
                 self.box("hedge", cx, (b[1] + 0.6 + b[4]) / 2, cz, sx, sy - 0.6, sz)
             elif style == "fence":
                 self.fence(b)
             elif style == "ship_hull":
                 # Coque : noire au-dessus de la flottaison, rouge en dessous.
                 water = plan["water"][0][4] if plan["water"] else 0.0
+                black = (0.42, 0.44, 0.5)
                 if b[1] < water < b[4]:
-                    self.box("paint", cx, (b[1] + water) / 2, cz, sx, water - b[1], sz, (0.35, 0.08, 0.06))
-                    self.box("paint", cx, (water + b[4]) / 2, cz, sx, b[4] - water, sz, (0.07, 0.08, 0.1))
+                    self.box("metal_red", cx, (b[1] + water) / 2, cz, sx, water - b[1], sz, (0.9, 0.5, 0.45))
+                    self.box("hull", cx, (water + b[4]) / 2, cz, sx, b[4] - water, sz, black)
                 else:
-                    self.sbox("paint", b, (0.07, 0.08, 0.1) if b[1] >= water else (0.35, 0.08, 0.06))
+                    self.sbox("hull" if b[1] >= water else "metal_red", b, black if b[1] >= water else (0.9, 0.5, 0.45))
             elif style == "ship_bow":
-                self.sbox("paint", b, (0.07, 0.08, 0.1))
+                self.sbox("hull", b, (0.42, 0.44, 0.5))
             elif style == "ship_deck":
-                self.sbox("paint", b, (0.28, 0.33, 0.3))
+                self.sbox("tread", b, (0.55, 0.65, 0.58))
             elif style == "gangway":
-                self.sbox("steel", b, (0.8, 0.8, 0.8))
+                self.sbox("tread", b)
             elif style in ("machinery", "machine"):
-                self.sbox("metal_green" if style == "machinery" else "metal_plate", b, (1, 1, 1) if style == "machinery" else (0.7, 0.74, 0.78))
+                self.sbox("paint" if style == "machinery" else "metal", b, (0.45, 0.6, 0.5) if style == "machinery" else (1, 1, 1))
             elif style == "crane":
-                self.sbox("paint", b, (0.85, 0.6, 0.1))
+                self.sbox("paint", b, (1.0, 0.72, 0.12))
             elif style == "bollard":
                 self.round("steel", cx, cy, cz, min(sx, sz) / 2, sy, (0.25, 0.25, 0.25))
             elif style == "quay_edge":
                 self.sbox("concrete", b, (0.8, 0.8, 0.8))
             elif style == "wagon":
-                self.sbox("metal_plate", b, [(0.55, 0.25, 0.2), (0.3, 0.35, 0.3), (0.45, 0.42, 0.38)][seed % 3])
+                self.sbox("metal", b, [(0.75, 0.32, 0.25), (0.42, 0.5, 0.42), (0.62, 0.58, 0.52)][seed % 3])
             elif style == "chalet_house":
-                self.sbox("bark", b, (0.8, 0.62, 0.45))
-                self.box("stone", cx, b[1] + 0.3, cz, sx + 0.1, 0.6, sz + 0.1)
+                self.sbox("chalet", b)
+                self.box("stone_b", cx, b[1] + 0.35, cz, sx + 0.12, 0.7, sz + 0.12, top=b[1] + 0.7)
+                self.house_details(b, seed, chalet=True)
             elif style == "aircraft":
                 pass        # dessine en entier (aircraft)
             else:
@@ -473,36 +550,108 @@ class Builder:
             y = self.ground(x, z)
             self.s.model("Props", PORT + "port_wall.glb", x, y, z, 0.0 if along_x else 90.0, (length / count / seg, h / 2.5, 1.0), "Wall")
 
-    def house_details(self, b, seed):
-        """Maison fermee : portes et volets peints sur les facades (sans collision)."""
-        sx, sz = b[3] - b[0], b[5] - b[2]
-        colors = [(0.25, 0.4, 0.3), (0.3, 0.35, 0.5), (0.5, 0.25, 0.2), (0.45, 0.4, 0.3)]
-        tint = colors[seed % len(colors)]
+    def fbox(self, material, b, face, along, y, out, width, height, thick, tint=(1, 1, 1), top=None):
+        """Boite posee sur une facade de `b` : face 0 (x min), 1 (x max), 2 (z min), 3 (z max) ; `along` : cote le long
+        de la facade (z pour les faces 0 et 1, x sinon) ; `out` : ce dont son milieu depasse du mur."""
+        if face == 0:
+            self.box(material, b[0] - out, y, along, thick, height, width, tint, top)
+        elif face == 1:
+            self.box(material, b[3] + out, y, along, thick, height, width, tint, top)
+        elif face == 2:
+            self.box(material, along, y, b[2] - out, width, height, thick, tint, top)
+        else:
+            self.box(material, along, y, b[5] + out, width, height, thick, tint, top)
+
+    def window(self, b, face, along, y0, y1, half, paint, stone="stone_block", closed=False, shutters=True, pane=True):
+        """Fenetre posee sur une facade : vitre sombre, chassis a petits bois, appui et linteau, volets."""
         top = b[4]
+        ym, h, w = (y0 + y1) / 2, y1 - y0, half * 2
+        frame = (0.92, 0.9, 0.85)
+        if pane:
+            if closed:
+                self.fbox("shutter", b, face, along, ym, 0.03, w, h, 0.05, paint, top)
+            else:
+                self.fbox("pane", b, face, along, ym, 0.012, w, h, 0.03)
+                for side in (-1, 1):
+                    self.fbox("wood", b, face, along + side * (half - 0.03), ym, 0.03, 0.06, h, 0.05, frame, top)
+                self.fbox("wood", b, face, along, y1 - 0.03, 0.03, w, 0.06, 0.05, frame, top)
+                self.fbox("wood", b, face, along, y0 + 0.03, 0.03, w, 0.06, 0.05, frame, top)
+                self.fbox("wood", b, face, along, ym, 0.028, 0.035, h, 0.04, frame, top)
+                self.fbox("wood", b, face, along, y0 + h * 0.62, 0.028, w, 0.035, 0.04, frame, top)
+        self.fbox(stone, b, face, along, y0 - 0.05, 0.06, w + 0.24, 0.1, 0.14, (0.9, 0.9, 0.88), top)
+        self.fbox(stone, b, face, along, y1 + 0.09, 0.03, w + 0.3, 0.18, 0.08, (0.9, 0.9, 0.88), top)
+        if shutters and not closed:
+            for side in (-1, 1):
+                self.fbox("shutter", b, face, along + side * (half * 1.5 + 0.02), ym, 0.035, half, h, 0.045, paint, top)
+
+    def door(self, b, face, along, y0, width, height, paint, stone="stone_block", material="door"):
+        """Porte pleine posee sur une facade, son encadrement et son seuil."""
+        top = b[4]
+        self.fbox(material, b, face, along, y0 + height / 2, 0.025, width, height, 0.06, paint, top)
+        for side in (-1, 1):
+            self.fbox(stone, b, face, along + side * (width / 2 + 0.09), y0 + height / 2 + 0.05, 0.04, 0.18, height + 0.1, 0.1, (0.9, 0.9, 0.88), top)
+        self.fbox(stone, b, face, along, y0 + height + 0.11, 0.04, width + 0.36, 0.22, 0.1, (0.9, 0.9, 0.88), top)
+        self.fbox(stone, b, face, along, y0 + 0.04, 0.16, width + 0.3, 0.08, 0.34, (0.85, 0.85, 0.83), top)
+
+    def house_details(self, b, seed, chalet=False):
+        """Maison fermee : fenetres, volets et portes poses sur les facades (sans collision)."""
+        sx, sz = b[3] - b[0], b[5] - b[2]
+        colors = [(0.36, 0.55, 0.4), (0.4, 0.5, 0.72), (0.7, 0.32, 0.25), (0.62, 0.55, 0.42), (0.75, 0.72, 0.62), (0.3, 0.42, 0.45)]
+        paint = colors[seed % len(colors)] if not chalet else (0.55, 0.4, 0.3)
+        stone = "stone_block" if not chalet else "wood"
+        height = b[4] - b[1]
+        door_face = (seed >> 3) % 4
+        if (sz if door_face < 2 else sx) < 2.4:
+            door_face = (door_face + 2) % 4 if (sz if (door_face + 2) % 4 < 2 else sx) >= 2.4 else (door_face + 1) % 4
         for face in range(4):
             length = sz if face < 2 else sx
-            count = max(1, int(length / 3.2))
+            start = b[2] if face < 2 else b[0]
+            count = max(1, int(length / 3.0))
+            if length < 1.8:
+                continue
+            door_k = (seed >> 5) % count if face == door_face else -1
             for k in range(count):
-                a = (k + 0.5) * length / count
-                for y0, y1 in ((1.0, 2.1), (3.9, 5.0)):
-                    if y1 + 0.3 > top - b[1]:
+                a = start + (k + 0.5) * length / count
+                for floor, (y0, y1) in enumerate(((0.95, 2.15), (3.75, 4.95), (6.5, 7.6))):
+                    if y1 + 0.45 > height:
                         continue
-                    y = b[1] + (y0 + y1) / 2
-                    if face == 0:
-                        self.box("paint", b[0] - 0.02, y, b[2] + a, 0.06, y1 - y0, 0.9, tint)
-                    elif face == 1:
-                        self.box("paint", b[3] + 0.02, y, b[2] + a, 0.06, y1 - y0, 0.9, tint)
-                    elif face == 2:
-                        self.box("paint", b[0] + a, y, b[2] - 0.02, 0.9, y1 - y0, 0.06, tint)
-                    else:
-                        self.box("paint", b[0] + a, y, b[5] + 0.02, 0.9, y1 - y0, 0.06, tint)
+                    if floor == 0 and k == door_k:
+                        self.door(b, face, a, b[1] + 0.02, 1.05, 2.12, (0.8 + paint[0] * 0.5, 0.8 + paint[1] * 0.5, 0.8 + paint[2] * 0.5), stone)
+                        continue
+                    closed = ((seed >> (k + floor * 3 + face * 5) % 20) & 7) == 0
+                    self.window(b, face, a, b[1] + y0, b[1] + y1, 0.48, paint, stone, closed)
+
+    def block_details(self, b, seed):
+        """Batiment ferme du terrain d'essai : une porte de service en acier et un rideau metallique."""
+        sx, sz = b[3] - b[0], b[5] - b[2]
+        face = seed % 4
+        length = sz if face < 2 else sx
+        if length < 3.0 or b[4] - b[1] < 2.6:
+            return
+        start = b[2] if face < 2 else b[0]
+        grey = (0.9, 0.9, 0.9)
+        self.fbox("paint", b, face, start + length * 0.25, b[1] + 1.03, 0.02, 0.95, 2.06, 0.05, (0.45, 0.5, 0.55))
+        self.fbox("concrete", b, face, start + length * 0.25, b[1] + 2.14, 0.04, 1.2, 0.16, 0.1, grey)
+        if length > 6.5 and b[4] - b[1] > 3.4:
+            self.fbox("shutter_metal", b, face, start + length * 0.68, b[1] + 1.5, 0.02, 2.8, 3.0, 0.05)
+            self.fbox("concrete", b, face, start + length * 0.68, b[1] + 3.1, 0.05, 3.1, 0.2, 0.12, grey)
+
+    def plinth(self, b, kind):
+        """Soubassement au pied d'un pan de mur qui touche le sol."""
+        sx, sy, sz = b[3] - b[0], b[4] - b[1], b[5] - b[2]
+        cx, cz = (b[0] + b[3]) / 2, (b[2] + b[5]) / 2
+        if sy < 1.2 or b[1] - self.outer_h(cx, cz) > 0.35 or kind == 3:
+            return
+        mat, h, tint = {0: ("stone", 0.55, (0.85, 0.83, 0.8)), 4: ("stone_b", 0.6, (1, 1, 1))}.get(kind, ("concrete", 0.4, (0.85, 0.85, 0.85)))
+        self.box(mat, cx, b[1] + h / 2, cz, sx + 0.07, h, sz + 0.07, tint, top=b[1] + h)
 
     def openings(self):
         """Encadrements des portes et des fenetres des batiments ouverts (sans collision)."""
+        shutter_colors = [(0.36, 0.55, 0.4), (0.4, 0.5, 0.72), (0.7, 0.32, 0.25), (0.62, 0.55, 0.42)]
         for bi, b in enumerate(self.buildings):
             bb = b["box"]
             kind = b["kind"]
-            tint = (0.3, 0.26, 0.22) if kind in (0, 4) else (0.2, 0.22, 0.25)
+            tint = (0.55, 0.48, 0.42) if kind in (0, 4) else (0.2, 0.22, 0.25)
             mat = "wood" if kind in (0, 4) else "steel"
             for face, along, half, bottom, top, door, _lamp in b["openings"]:
                 face = int(face)
@@ -526,6 +675,19 @@ class Builder:
                     self.box(mat, along, y1 + t / 2, z, 2 * half + 2 * t, t, 0.34, tint)
                     if not door:
                         self.box(mat, along, y0 - t / 2, z, 2 * half + 2 * t, t, 0.4, tint)
+                # Linteau et appui sur la facade ; volets ouverts aux fenetres des maisons.
+                wall = 0.17
+                if kind in (0, 4):
+                    stone = "stone_block" if kind == 0 else "wood"
+                    self.fbox(stone, bb, face, along, y1 + 0.16, wall + 0.03, 2 * half + 0.45, 0.2, 0.08, (0.9, 0.9, 0.88))
+                    if not door:
+                        self.fbox(stone, bb, face, along, y0 - 0.11, wall + 0.06, 2 * half + 0.35, 0.1, 0.14, (0.9, 0.9, 0.88))
+                        if half <= 1.0:
+                            paint = shutter_colors[(bi * 3 + 1) % len(shutter_colors)] if kind == 0 else (0.55, 0.4, 0.3)
+                            for side in (-1, 1):
+                                self.fbox("shutter", bb, face, along + side * (half * 1.5 + 0.1), (y0 + y1) / 2, wall + 0.035, half, y1 - y0, 0.045, paint)
+                elif kind in (1, 2, 5):
+                    self.fbox("concrete", bb, face, along, y1 + 0.15, wall + 0.03, 2 * half + 0.4, 0.16, 0.08, (0.9, 0.9, 0.9))
 
     def aircraft(self):
         """Avions gares : fuselage, ailes, moteurs et empennage en volumes simples."""
@@ -608,9 +770,13 @@ class Builder:
         o = self.plan["outskirts"]
 
         def layer(g):
-            base_path, suffix, scale, tint = GROUNDS[g]
-            return "{" + f'"albedo": {s.res("Texture2D", TEX + base_path + "_diff" + suffix)}, "normal": {s.res("Texture2D", TEX + base_path + "_nor_gl" + suffix)}, ' \
-                f'"scale": {f(scale)}, "tint": Color({f(tint[0])}, {f(tint[1])}, {f(tint[2])}, 1), "type": {g}' + "}"
+            asset, tint, rough, dry, macro = GROUNDS[g]
+            base = f"{TEX}{asset}/{asset}"
+            return "{" + f'"albedo": {s.res("Texture2D", base + "_diff_2k.jpg")}, "normal": {s.res("Texture2D", base + "_nor_gl_2k.jpg")}, ' \
+                f'"scale": {f(1.0 / SIZES[asset])}, "tint": Color({f(tint[0])}, {f(tint[1])}, {f(tint[2])}, 1), "rough": {f(rough)}, ' \
+                f'"dry": {f(dry)}, "macro": {f(macro)}, "type": {g}' + "}"
+        aerial = "snow_field_aerial" if self.winter else "rocky_terrain_02"
+        mean = mean_color(aerial)
         s.meta["terrain"] = "{" + ", ".join([
             f'"file": "res://scenes/maps/{self.name}.bin"', f'"cell": {f(t["cell"])}', f'"nx": {nx}', f'"nz": {nz}',
             f'"outer_cell": {f(t["outer_cell"])}', f'"ox": {ox}', f'"oz": {oz}', f'"margin": {f(t["outer_margin"])}',
@@ -620,6 +786,8 @@ class Builder:
             f'"outer": {layer(OUTSKIRTS_GROUND[int(o["ground"])])}',
             f'"rock": {layer(8)}' if int(o["ground"]) == 4 or self.plan["rock_slope"] > 0 else '"rock": null',
             f'"rock_slope": {f(self.plan["rock_slope"])}',
+            f'"macro": {s.res("Texture2D", f"{TEX}{aerial}/{aerial}_diff_2k.jpg")}', f'"macro_scale": {f(1.0 / MACRO[aerial])}',
+            f'"macro_mean": Color({f(mean[0])}, {f(mean[1])}, {f(mean[2])}, 1)',
             f'"wet": {f(self.plan["wetness"])}']) + "}"
         return len(trees), len(far)
 
@@ -665,7 +833,8 @@ class Builder:
         w, l = span + 0.6, length + 0.5
         h = rise * w / span
         mesh = s.subres("PrismMesh", f"gable:{f(w)}:{f(h)}:{f(l)}", [f"size = {vec3(w, h, l)}"])
-        props = [f"position = {vec3(cx, b[4] + h / 2 - 0.1, -cz)}", f"mesh = {mesh}", f"surface_material_override/0 = {self.m[mat]}"]
+        props = [f"position = {vec3(cx, b[4] + h / 2 - 0.1, -cz)}", f"mesh = {mesh}",
+                 f"surface_material_override/0 = {self.m[mat + ('' if along_x else '_t')]}"]
         if along_x:
             props.append(f"rotation = {vec3(0, math.pi / 2, 0)}")
         s.node(s.unique("Toit"), "MeshInstance3D", "RoofsFar", props)
@@ -710,7 +879,7 @@ class Builder:
                 for side in (-1.8, 1.8):
                     self.box("wood", x, y + size + 0.6, z + side, 3.7, 1.0, 0.1, wood)
                     self.box("wood", x + side, y + size + 0.6, z, 0.1, 1.0, 3.7, wood)
-                self.box("metal_plate", x, y + size + 2.65, z, 4.4, 0.16, 4.4, (0.45, 0.5, 0.42))
+                self.box("tole_roof", x, y + size + 2.65, z, 4.4, 0.16, 4.4, (0.6, 0.66, 0.56))
             elif kind == 6:                         # ferme : logis et grange en equerre
                 along_x = math.fmod(abs(yaw), math.pi) < 0.5 * math.pi
                 for cx, cz, w, l, wall, mat, tint, rise in (
@@ -728,7 +897,7 @@ class Builder:
                 self.sbox("plaster", nave, stone)
                 self.gable_roof(nave, 4.0, "tiles", "plaster", stone)
                 self.sbox("plaster", [x - 2.3, base - 0.5, z - 2.3, x + 2.3, y + size * 0.72, z + 2.3], stone)
-                self.boxes.setdefault(("steel", (0, 0), "cone"), []).append((x, y + size * 0.92, -z, 6.0, size * 0.4, 6.0, (0.75, 0.8, 0.88)))
+                self.shape("steel", "cone", x, y + size * 0.92, z, 6.0, size * 0.4, 6.0, (0.75, 0.8, 0.88))
                 for hx, hz, turn in ((-14, 6, 0), (12, 10, 1), (-10, 24, 1), (16, 26, 0), (2, 34, 0)):
                     cx, cz = x + hx, z + hz
                     gy = self.outer_h(cx, cz)
@@ -811,19 +980,30 @@ class Builder:
             fog_color, fog_density = "0.05, 0.05, 0.055", 0.006
         elif self.winter:
             top, horizon, ground = "0.32, 0.45, 0.68", "0.78, 0.82, 0.88", "0.7, 0.72, 0.76"
-            sun_energy, sun_color, ambient, exposure = 1.25, "1, 0.97, 0.92", 1.25, 0.95
+            sun_energy, sun_color, ambient, exposure = 1.5, "1, 0.97, 0.92", 1.0, 0.9
             fog_color, fog_density = "0.82, 0.86, 0.92", 0.0022 + 0.004 * plan["snowfall"]
         else:
             top, horizon, ground = "0.2, 0.38, 0.68", "0.62, 0.7, 0.8", "0.34, 0.33, 0.29"
-            sun_energy, sun_color, ambient, exposure = 1.35, "1, 0.96, 0.88", 1.7, 1.12
+            sun_energy, sun_color, ambient, exposure = 1.9, "1, 0.95, 0.86", 1.0, 1.0
             fog_color, fog_density = "0.62, 0.7, 0.8", 0.0012 if view < 1000 else 0.00045
-        sky_mat = s.subres("ProceduralSkyMaterial", "sky", [
-            f"sky_top_color = Color({top}, 1)", f"sky_horizon_color = Color({horizon}, 1)", "sky_curve = 0.12",
-            f"ground_bottom_color = Color({ground}, 1)", f"ground_horizon_color = Color({horizon}, 1)", "sun_angle_max = 24.0"])
+        sky_turn = 0.0
+        if self.night:
+            sky_mat = s.subres("ProceduralSkyMaterial", "sky", [
+                f"sky_top_color = Color({top}, 1)", f"sky_horizon_color = Color({horizon}, 1)", "sky_curve = 0.12",
+                f"ground_bottom_color = Color({ground}, 1)", f"ground_horizon_color = Color({horizon}, 1)", "sun_angle_max = 24.0"])
+        else:
+            # Ciel photographie (Poly Haven, CC0), tourne pour que son soleil soit celui de la carte. Godot place le
+            # centre de l'image vers +z et son bord droit vers -x : le soleil de l'image, a SKY_SUN degres a droite
+            # du centre, est donc a 180 + SKY_SUN degres de -z vers +x ; celui de la carte est a 142 degres (la
+            # lumiere, de lacet 38 degres, eclaire vers -z). Un lacet positif du ciel diminue cet angle.
+            sky_mat = s.subres("PanoramaSkyMaterial", "sky", [
+                f"panorama = {s.res('Texture2D', 'res://assets/sky/kloofendal_48d_partly_cloudy_puresky_2k.hdr')}",
+                f"energy_multiplier = {f(0.9 if self.winter else 1.0)}"])
+            sky_turn = math.radians(180.0 + SKY_SUN - 142.0)
         sky = s.subres("Sky", "sky_res", [f"sky_material = {sky_mat}"])
         env = [
-            "background_mode = 2", f"sky = {sky}"] + ([
-                "ambient_light_source = 2", "ambient_light_color = Color(0.1, 0.11, 0.14, 1)", "ambient_light_energy = 1.0"] if self.night else [
+            "background_mode = 2", f"sky = {sky}", f"sky_rotation = {vec3(0, sky_turn, 0)}"] + ([
+                "ambient_light_source = 2", "ambient_light_color = Color(0.1, 0.11, 0.14, 1)", "ambient_light_energy = 1.4"] if self.night else [
                 "ambient_light_source = 3", "ambient_light_sky_contribution = 1.0", f"ambient_light_energy = {f(ambient)}"]) + [
             "reflected_light_source = 2", "tonemap_mode = 3", "tonemap_white = 6.0",
             f"tonemap_exposure = {f(exposure)}", "ssao_enabled = true", "ssao_radius = 1.2", "ssao_intensity = 1.6", "glow_enabled = true",
@@ -832,7 +1012,7 @@ class Builder:
         s.node("Environment", "WorldEnvironment", ".", [f"environment = {s.subres('Environment', 'env', env)}"])
         far_shadow = 240.0 if view < 1000 else 420.0
         s.node("Sun", "DirectionalLight3D", ".", [
-            f"rotation = {vec3(math.radians(-46 if not self.night else -58), math.radians(38), 0)}", f"light_color = Color({sun_color}, 1)",
+            f"rotation = {vec3(math.radians(-48 if not self.night else -58), math.radians(38), 0)}", f"light_color = Color({sun_color}, 1)",
             f"light_energy = {f(sun_energy)}", "shadow_enabled = true", "shadow_blur = 1.2", f"directional_shadow_max_distance = {f(far_shadow)}",
             "directional_shadow_split_1 = 0.06", "directional_shadow_split_2 = 0.18", "directional_shadow_split_3 = 0.45",
             "directional_shadow_blend_splits = true", "light_angular_distance = 0.6"])
@@ -981,7 +1161,33 @@ def windows_texture():
         fh.write('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=true\n')
 
 
+def noise_texture():
+    """Bruit qui se repete sans raccord, quatre tirages independants dans R, V, B, A : les grandes taches,
+    la salissure et les coulures des matieres du decor (shaders/surface.gdshader, terrain.gdshader)."""
+    path = os.path.join(HERE, "..", "game", "assets", "fx", "noise.png")
+    if os.path.exists(path):
+        return
+    import numpy as np
+    n = 512
+    rng = np.random.default_rng(7)
+    fx, fy = np.meshgrid(np.fft.fftfreq(n) * n, np.fft.fftfreq(n) * n)
+    radius = np.hypot(fx, fy)
+    radius[0, 0] = 1.0
+    channels = []
+    for power in (1.7, 1.7, 1.3, 1.5):
+        spectrum = (rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))) / radius ** power
+        spectrum[0, 0] = 0.0
+        field = np.fft.ifft2(spectrum).real
+        ranks = field.ravel().argsort().argsort().reshape(n, n)          # valeurs etalees de 0 a 1
+        channels.append((ranks * 255.0 / (n * n - 1)).astype("uint8"))
+    Image.fromarray(np.dstack(channels), "RGBA").save(path)
+    with open(path + ".import", "w", encoding="utf-8", newline="\n") as fh:
+        fh.write('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=true\n'
+                 'process/fix_alpha_border=false\n')
+
+
 if __name__ == "__main__":
     windows_texture()
+    noise_texture()
     for n in (sys.argv[1:] or NAMES):
         Builder(n).build()

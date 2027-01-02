@@ -5,3 +5,8 @@ build/
 
 # Python
 __pycache__/
+
+# Sorties brutes de la fabrication des modeles (formes, rendus, morceaux) : seules les consignes et les vues sources sont gardees
+art/*/*
+!art/*/vue_*.png
+!art/*/photo_front.png

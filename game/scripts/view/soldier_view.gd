@@ -1,11 +1,15 @@
 class_name SoldierView
 extends Node3D
-## Un soldat a l'ecran : modele anime (soldier.glb de BattleOfDuty), tenue et gilet de sa classe,
-## brassards a la couleur de son equipe, arme en main. Ne fait que lire l'etat du joueur.
+## Un soldat a l'ecran : modele anime (soldier/soldier.glb : les corps refaits par tools/soldier_pack.py
+## sur le squelette et les clips de BattleOfDuty), tenue et gilet de sa classe, brassards a la
+## couleur de son equipe, arme en main. Ne fait que lire l'etat du joueur.
 ## Choix des animations, posture assise, tassement accroupi et horloges des gestes : ceux de
 ## BattleOfDuty (render/WorldRenderer.cpp : chooseClip, update, seatLook, drawSoldierModel).
 
 const MODELS := "res://assets/models/bod/"
+## Le soldat refait : un seul fichier pour les trois gilets, et a cote une image de couleur par
+## gilet et par tenue (soldier_<gilet>.png, soldier_<gilet>_<tenue>.png).
+const SOLDIER := "res://assets/models/soldier/"
 const CORPSE_TIME := 4.0
 const BLEND := 0.15
 const ONE_SHOT := ["Death", "Death_Back", "Death_Forward", "Death_Side", "Equip", "Unequip", "Fire", "Reload", "Jump_Start",
@@ -20,6 +24,7 @@ enum { SEAT_NONE, SEAT_DRIVE, SEAT_PASSENGER, SEAT_DOOR }
 static var _scenes := {}
 static var _extra: AnimationLibrary
 static var _team_materials := {}
+static var _skin_materials := {}
 static var _loops_set := {}
 static var _clip_speeds := {}       # vitesse au sol des clips de deplacement (m/s a vitesse de lecture 1)
 static var _head_ratio := {}        # hauteur de la tete de chaque clip accroupi / debout
@@ -187,11 +192,11 @@ func _build(p: PlayerState) -> void:
 		gear = null
 	weapon_model = null
 	var cls := p.loadout()
-	var file := "soldier" + String(Defs.SKINS[int(cls["skin"])]["suffix"])
-	var packed := scene(file)
-	if packed == null:
-		file = "soldier"
-		packed = scene(file)
+	var suffix := String(Defs.SKINS[int(cls["skin"])]["suffix"])
+	var file := "soldier/soldier"
+	if not _scenes.has(file):
+		_scenes[file] = load(SOLDIER + "soldier.glb")
+	var packed: PackedScene = _scenes[file]
 	model = packed.instantiate()
 	model.rotation.y = PI      # le fichier regarde vers +Z, le jeu vers -Z
 	add_child(model)
@@ -214,6 +219,10 @@ func _build(p: PlayerState) -> void:
 		if part.begins_with("Part_Armbands"):
 			mesh.visible = mesh.visible and p.team != Defs.Team.NONE
 			mesh.set_surface_override_material(0, _team_material(p.team))
+		elif mesh.visible and part.begins_with("Part_Soldier") and suffix != "":
+			var skin := _skin_material(mesh, vest.to_lower() + suffix)
+			if skin:
+				mesh.set_surface_override_material(0, skin)
 	# Clips supplementaires (assis, echelle, pas chasses accroupi...) : meme squelette, autre fichier.
 	if _extra == null:
 		var rig := scene("soldier_anims").instantiate()
@@ -264,6 +273,21 @@ func _build(p: PlayerState) -> void:
 		add_child(label)
 	label.text = p.name
 	label.modulate = Defs.TEAM_COLORS[p.team].lightened(0.35)
+
+
+## La matiere d'un corps dans une tenue : celle du fichier (relief, rugosite), avec l'image de
+## couleur de la tenue. `key` : gilet et tenue ("assault_urban"). Nulle si l'image manque : le
+## corps garde alors la tenue standard.
+static func _skin_material(mesh: MeshInstance3D, key: String) -> Material:
+	if not _skin_materials.has(key):
+		var path := SOLDIER + "soldier_" + key + ".png"
+		var base := mesh.mesh.surface_get_material(0) as BaseMaterial3D
+		var made: BaseMaterial3D = null
+		if base and ResourceLoader.exists(path):
+			made = base.duplicate()
+			made.albedo_texture = load(path)
+		_skin_materials[key] = made
+	return _skin_materials[key]
 
 
 static func _team_material(team: int) -> StandardMaterial3D:
